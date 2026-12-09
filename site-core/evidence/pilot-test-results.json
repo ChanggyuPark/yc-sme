@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-09",
+  "scope": "JSDOM: actual 3-page source comparison and shared bootstrap behavior",
+  "passed": 16,
+  "failed": 0,
+  "tests": [
+    "yc-sme: existing rendered markup and asset destinations preserved",
+    "yc-sme: repeated entry/exit removes page resources and restores native display",
+    "yc-sme: first click after query change uses latest attribution before polling",
+    "metaunix_connected-fab: existing rendered markup and asset destinations preserved",
+    "metaunix_connected-fab: repeated entry/exit removes page resources and restores native display",
+    "metaunix_connected-fab: first click after query change uses latest attribution before polling",
+    "fusion-claude-ency: existing rendered markup and asset destinations preserved",
+    "fusion-claude-ency: repeated entry/exit removes page resources and restores native display",
+    "fusion-claude-ency: first click after query change uses latest attribution before polling",
+    "Connected Fab: keyboard tabs and panel state preserved",
+    "ENCY: original videos, guide and consultation URLs remain distinct",
+    "Bootstrap: explicit start loads core and matching adapter only",
+    "Bootstrap: native route downloads no page adapter; SPA entry then loads one",
+    "Bootstrap: legacy HEAD tag blocks activation without changing native page",
+    "Bootstrap: failed download rejects and permits a new boot attempt",
+    "Bootstrap: invalid manifest fails before loading or hiding content"
+  ],
+  "failures": []
+}

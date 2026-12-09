@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-09",
+  "status": "blocked",
+  "passed": 0,
+  "failed": 0,
+  "reason": "Local /usr/bin/chromium launcher exists but browser executable is absent. Playwright browser download returned HTTP 403. PC/mobile visual comparisons were not executed.",
+  "scope": "Planned isolated Chromium comparison, not production Sixshop."
+}
