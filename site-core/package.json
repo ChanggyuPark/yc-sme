@@ -1,0 +1,12 @@
+{
+  "name": "yc-site-core-pilot",
+  "version": "0.2.0",
+  "private": true,
+  "engines": {"node": ">=18"},
+  "scripts": {
+    "build:adapters": "node tools/build-adapters.cjs",
+    "check": "node tools/check.cjs",
+    "test": "node tests/core.test.cjs && node tests/pilot.test.cjs && node tests/head.test.cjs"
+  },
+  "devDependencies": {"jsdom": "26.1.0", "acorn": "8.14.0"}
+}
