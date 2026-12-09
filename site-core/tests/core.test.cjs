@@ -15,6 +15,7 @@ function fixture(route=manifest[0],url){
  w.removeEventListener=(type,fn,...a)=>{listeners.get(type)?.delete(fn);return remove(type,fn,...a);};
  class O{constructor(fn){this.fn=fn;}observe(){observers.add(this);}disconnect(){observers.delete(this);}}
  w.MutationObserver=O;w.eval(code);
+ const headAppend=w.document.head.append.bind(w.document.head);w.document.head.append=(...nodes)=>{headAppend(...nodes);for(const n of nodes)if(n.tagName==='LINK'&&n.rel==='stylesheet')Promise.resolve().then(()=>n.onload?.());};
  return {dom,w,raw,timers,timeouts,listeners,observers,close:()=>dom.window.close(),go:(p)=>w.history.pushState({},'',p)};
 }
 const form='https://forms.monday.com/forms/5cb713c9f6a936ab378b360e04ccd865?r=use1';

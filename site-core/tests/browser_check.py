@@ -17,7 +17,7 @@ async def render(browser,r,width,kind):
     baseline='<style>html,body{margin:0}header,footer{padding:16px;background:#ddd} .reveal{opacity:1!important;transform:none!important;animation:none!important}</style>'
     html='<!doctype html><html><head><meta charset="utf-8"><title>Native</title>'+baseline
     if kind=='legacy': html+=f'<link rel="stylesheet" href="{r["styleUrl"]}">'
-    html+='</head><body><header>Shared header</header><div id="'+r['pageId']+'" class="page-opened" style="display:flex!important">Native content</div><footer>Shared footer</footer>'
+    html+='</head><body><header>Shared header</header><div id="'+r['pageId']+'" class="page-opened" style="display:flex">Native content</div><footer>Shared footer</footer>'
     if kind=='legacy': html+='<script>'+source.replace('</script','<\\/script')+'</script>'
     else: html+='<script defer src="https://pilot.invalid/runtime/bootstrap.js" data-yc-enable="pilot"></script>'
     html+='</body></html>'
@@ -55,8 +55,9 @@ async def render(browser,r,width,kind):
         await page.evaluate("async p=>{history.pushState({},'',p);await window.__YC_SITE_CORE_VALIDATION__.sync()}",r['paths'][0])
         assert await page.locator('#'+r['rootId']).count()==1
     assert not errors,errors
+    debug=await page.locator('#'+r['rootId']).evaluate("el=>({font:getComputedStyle(el).fontFamily,html:el.outerHTML.length,height:el.getBoundingClientRect().height,head:[...document.querySelectorAll('link[rel=stylesheet]')].map(x=>x.href)})")
     await context.close()
-    return shot,dimensions,checks
+    return shot,dimensions,checks,debug
 
 async def main():
     async with async_playwright() as p:
@@ -65,12 +66,15 @@ async def main():
         browser=await p.chromium.launch(**launch)
         for r in ROUTES:
             for width in [1440,390]:
-                old,oldbox,oldchecks=await render(browser,r,width,'legacy')
-                new,newbox,newchecks=await render(browser,r,width,'pilot')
+                old,oldbox,oldchecks,olddebug=await render(browser,r,width,'legacy')
+                new,newbox,newchecks,newdebug=await render(browser,r,width,'pilot')
                 a,b=Image.open(io.BytesIO(old)).convert('RGB'),Image.open(io.BytesIO(new)).convert('RGB')
                 equal=a.size==b.size and ImageChops.difference(a,b).getbbox() is None
-                row={'id':r['id'],'viewportWidth':width,'samePixelOutput':equal,'sameRootBounds':oldbox==newbox,'sameStructureChecks':oldchecks==newchecks,'legacyChecks':oldchecks,'pilotChecks':newchecks,'screenshotSize':a.size}
+                row={'id':r['id'],'viewportWidth':width,'samePixelOutput':equal,'sameRootBounds':oldbox==newbox,'sameStructureChecks':oldchecks==newchecks,'legacyChecks':oldchecks,'pilotChecks':newchecks,'screenshotSize':a.size,'legacyBounds':oldbox,'pilotBounds':newbox,'legacyDebug':olddebug,'pilotDebug':newdebug}
                 RESULTS.append(row)
+                if not equal:
+                    (B/'evidence'/f"{r['id']}-{width}-legacy.png").write_bytes(old)
+                    (B/'evidence'/f"{r['id']}-{width}-pilot.png").write_bytes(new)
                 assert equal and oldchecks==newchecks and oldbox==newbox,row
         await browser.close()
     result={'scope':'Isolated Chromium on synthetic Sixshop page shells; original CSS, all remote fonts/images/video replaced by identical local responses. Not production Sixshop or live asset availability.','passed':len(RESULTS),'failed':0,'comparisons':RESULTS}

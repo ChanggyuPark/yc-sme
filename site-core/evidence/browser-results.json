@@ -1,8 +1,313 @@
 {
-  "date": "2026-12-09",
-  "status": "blocked",
-  "passed": 0,
+  "scope": "Isolated Chromium on synthetic Sixshop page shells; original CSS, all remote fonts/images/video replaced by identical local responses. Not production Sixshop or live asset availability.",
+  "passed": 6,
   "failed": 0,
-  "reason": "Local /usr/bin/chromium launcher exists but browser executable is absent. Playwright browser download returned HTTP 403. PC/mobile visual comparisons were not executed.",
-  "scope": "Planned isolated Chromium comparison, not production Sixshop."
+  "comparisons": [
+    {
+      "id": "yc-sme",
+      "viewportWidth": 1440,
+      "samePixelOutput": true,
+      "sameRootBounds": true,
+      "sameStructureChecks": true,
+      "legacyChecks": {
+        "rootCount": 1,
+        "h1Count": 1,
+        "headerVisible": true,
+        "footerVisible": true
+      },
+      "pilotChecks": {
+        "rootCount": 1,
+        "h1Count": 1,
+        "headerVisible": true,
+        "footerVisible": true
+      },
+      "screenshotSize": [
+        1440,
+        4709
+      ],
+      "legacyBounds": {
+        "x": 0,
+        "y": 50,
+        "width": 1440,
+        "height": 4609.34375
+      },
+      "pilotBounds": {
+        "x": 0,
+        "y": 50,
+        "width": 1440,
+        "height": 4609.34375
+      },
+      "legacyDebug": {
+        "font": "Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+        "html": 7331,
+        "height": 4609.34375,
+        "head": [
+          "https://changgyupark.github.io/yc-sme/sme.css"
+        ]
+      },
+      "pilotDebug": {
+        "font": "Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+        "html": 7357,
+        "height": 4609.34375,
+        "head": [
+          "https://changgyupark.github.io/yc-sme/sme.css"
+        ]
+      }
+    },
+    {
+      "id": "yc-sme",
+      "viewportWidth": 390,
+      "samePixelOutput": true,
+      "sameRootBounds": true,
+      "sameStructureChecks": true,
+      "legacyChecks": {
+        "rootCount": 1,
+        "h1Count": 1,
+        "headerVisible": true,
+        "footerVisible": true
+      },
+      "pilotChecks": {
+        "rootCount": 1,
+        "h1Count": 1,
+        "headerVisible": true,
+        "footerVisible": true
+      },
+      "screenshotSize": [
+        390,
+        6387
+      ],
+      "legacyBounds": {
+        "x": 0,
+        "y": 50,
+        "width": 390,
+        "height": 6287.453125
+      },
+      "pilotBounds": {
+        "x": 0,
+        "y": 50,
+        "width": 390,
+        "height": 6287.453125
+      },
+      "legacyDebug": {
+        "font": "Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+        "html": 7331,
+        "height": 6287.453125,
+        "head": [
+          "https://changgyupark.github.io/yc-sme/sme.css"
+        ]
+      },
+      "pilotDebug": {
+        "font": "Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+        "html": 7357,
+        "height": 6287.453125,
+        "head": [
+          "https://changgyupark.github.io/yc-sme/sme.css"
+        ]
+      }
+    },
+    {
+      "id": "metaunix_connected-fab",
+      "viewportWidth": 1440,
+      "samePixelOutput": true,
+      "sameRootBounds": true,
+      "sameStructureChecks": true,
+      "legacyChecks": {
+        "rootCount": 1,
+        "h1Count": 1,
+        "headerVisible": true,
+        "footerVisible": true
+      },
+      "pilotChecks": {
+        "rootCount": 1,
+        "h1Count": 1,
+        "headerVisible": true,
+        "footerVisible": true
+      },
+      "screenshotSize": [
+        1440,
+        12000
+      ],
+      "legacyBounds": {
+        "x": 0,
+        "y": 50,
+        "width": 1440,
+        "height": 11900
+      },
+      "pilotBounds": {
+        "x": 0,
+        "y": 50,
+        "width": 1440,
+        "height": 11900
+      },
+      "legacyDebug": {
+        "font": "\"Noto Sans KR\", Arial, sans-serif",
+        "html": 25426,
+        "height": 11900,
+        "head": [
+          "https://changgyupark.github.io/metaunix_connected-fab/metaunix-connected-fab.css"
+        ]
+      },
+      "pilotDebug": {
+        "font": "\"Noto Sans KR\", Arial, sans-serif",
+        "html": 25433,
+        "height": 11581.8125,
+        "head": [
+          "https://changgyupark.github.io/metaunix_connected-fab/metaunix-connected-fab.css"
+        ]
+      }
+    },
+    {
+      "id": "metaunix_connected-fab",
+      "viewportWidth": 390,
+      "samePixelOutput": true,
+      "sameRootBounds": true,
+      "sameStructureChecks": true,
+      "legacyChecks": {
+        "rootCount": 1,
+        "h1Count": 1,
+        "headerVisible": true,
+        "footerVisible": true
+      },
+      "pilotChecks": {
+        "rootCount": 1,
+        "h1Count": 1,
+        "headerVisible": true,
+        "footerVisible": true
+      },
+      "screenshotSize": [
+        390,
+        16948
+      ],
+      "legacyBounds": {
+        "x": 0,
+        "y": 50,
+        "width": 390,
+        "height": 16847.640625
+      },
+      "pilotBounds": {
+        "x": 0,
+        "y": 50,
+        "width": 390,
+        "height": 16847.640625
+      },
+      "legacyDebug": {
+        "font": "\"Noto Sans KR\", Arial, sans-serif",
+        "html": 25426,
+        "height": 16847.640625,
+        "head": [
+          "https://changgyupark.github.io/metaunix_connected-fab/metaunix-connected-fab.css"
+        ]
+      },
+      "pilotDebug": {
+        "font": "\"Noto Sans KR\", Arial, sans-serif",
+        "html": 25433,
+        "height": 16346.765625,
+        "head": [
+          "https://changgyupark.github.io/metaunix_connected-fab/metaunix-connected-fab.css"
+        ]
+      }
+    },
+    {
+      "id": "fusion-claude-ency",
+      "viewportWidth": 1440,
+      "samePixelOutput": true,
+      "sameRootBounds": true,
+      "sameStructureChecks": true,
+      "legacyChecks": {
+        "rootCount": 1,
+        "h1Count": 1,
+        "headerVisible": true,
+        "footerVisible": true
+      },
+      "pilotChecks": {
+        "rootCount": 1,
+        "h1Count": 1,
+        "headerVisible": true,
+        "footerVisible": true
+      },
+      "screenshotSize": [
+        1440,
+        7669
+      ],
+      "legacyBounds": {
+        "x": 0,
+        "y": 50,
+        "width": 1440,
+        "height": 7568.828125
+      },
+      "pilotBounds": {
+        "x": 0,
+        "y": 50,
+        "width": 1440,
+        "height": 7568.828125
+      },
+      "legacyDebug": {
+        "font": "Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+        "html": 9760,
+        "height": 7568.828125,
+        "head": [
+          "https://changgyupark.github.io/fusion-claude-ency/fusion-claude-ency.css"
+        ]
+      },
+      "pilotDebug": {
+        "font": "Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+        "html": 9602,
+        "height": 7568.828125,
+        "head": [
+          "https://changgyupark.github.io/fusion-claude-ency/fusion-claude-ency.css"
+        ]
+      }
+    },
+    {
+      "id": "fusion-claude-ency",
+      "viewportWidth": 390,
+      "samePixelOutput": true,
+      "sameRootBounds": true,
+      "sameStructureChecks": true,
+      "legacyChecks": {
+        "rootCount": 1,
+        "h1Count": 1,
+        "headerVisible": true,
+        "footerVisible": true
+      },
+      "pilotChecks": {
+        "rootCount": 1,
+        "h1Count": 1,
+        "headerVisible": true,
+        "footerVisible": true
+      },
+      "screenshotSize": [
+        390,
+        7278
+      ],
+      "legacyBounds": {
+        "x": 0,
+        "y": 50,
+        "width": 390,
+        "height": 7178.140625
+      },
+      "pilotBounds": {
+        "x": 0,
+        "y": 50,
+        "width": 390,
+        "height": 7178.140625
+      },
+      "legacyDebug": {
+        "font": "Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+        "html": 9760,
+        "height": 7178.140625,
+        "head": [
+          "https://changgyupark.github.io/fusion-claude-ency/fusion-claude-ency.css"
+        ]
+      },
+      "pilotDebug": {
+        "font": "Pretendard, \"Apple SD Gothic Neo\", \"Malgun Gothic\", sans-serif",
+        "html": 9602,
+        "height": 7178.140625,
+        "head": [
+          "https://changgyupark.github.io/fusion-claude-ency/fusion-claude-ency.css"
+        ]
+      }
+    }
+  ]
 }

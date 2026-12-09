@@ -2,7 +2,7 @@
 (function(w){'use strict';
 const document=w.document;
 w.YCSiteAdapters=w.YCSiteAdapters||{};
-w.YCSiteAdapters["fusion-claude-ency"]={lifecycleVersion:1,mount(ctx){
+w.YCSiteAdapters["fusion-claude-ency"]={lifecycleVersion:1,async mount(ctx){
 const CONTENT={
     guideFormUrl: 'https://wkf.ms/4eG6Ozw',
     consultFormUrl: 'https://wkf.ms/3TRljbJ',
@@ -111,7 +111,7 @@ function initializeAnimations(root) {
       root.querySelectorAll('.flow-link').forEach(el=>flowObserver.observe(el));
     } else root.querySelectorAll('.flow-link').forEach(el=>el.classList.add('is-visible'));
   }
-ctx.scope.stylesheet(ctx.route.styleUrl);ctx.scope.class(D.body,'ency-fusion-claude-route-active');
+await ctx.scope.stylesheetReady(ctx.route.styleUrl);ctx.scope.class(D.body,'ency-fusion-claude-route-active');
 const {content:root}=ctx.root();root.innerHTML=MARKUP;ctx.scope.hide(ctx.page);
 applyImages(root);applyInsetImages(root);applyVideos(root);
 root.querySelectorAll('a.js-guide, a.js-consult').forEach(a=>{

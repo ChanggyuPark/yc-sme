@@ -28,6 +28,18 @@
       hide(node){live();const v=node.style.getPropertyValue('display'),p=node.style.getPropertyPriority('display');node.style.setProperty('display','none','important');own(()=>{if(v)node.style.setProperty('display',v,p);else node.style.removeProperty('display');});},
       class(node,name){live();const was=node.classList.contains(name);node.classList.add(name);if(!was)own(()=>node.classList.remove(name));},
       stylesheet(href,target=win.document.head){live();const e=win.document.createElement('link');e.rel='stylesheet';e.href=href;this.node(e);target.append(e);return e;},
+      stylesheetReady(href,target=win.document.head,timeoutMs=10000){
+        live();const e=win.document.createElement('link');e.rel='stylesheet';e.href=href;this.node(e);
+        return new Promise((resolve,reject)=>{
+          let settled=false,timer;
+          const finish=error=>{if(settled)return;settled=true;win.clearTimeout(timer);e.onload=e.onerror=null;signal.removeEventListener('abort',abort);if(error)reject(error);else resolve(e);};
+          const abort=()=>finish(new win.DOMException('Route left','AbortError'));
+          e.onload=()=>finish();e.onerror=()=>finish(new Error('Stylesheet load failed: '+href));
+          signal.addEventListener('abort',abort,{once:true});
+          timer=win.setTimeout(()=>finish(new Error('Stylesheet load timeout: '+href)),timeoutMs);
+          own(abort);target.append(e);
+        });
+      },
       root(route,page,shadow){
         live();if(win.document.getElementById(route.rootId))throw new Error('Unmanaged root already exists: '+route.rootId);
         const node=win.document.createElement('div');node.id=route.rootId;node.dataset.ycCoreRoute=route.id;

@@ -4,13 +4,14 @@ const B=path.resolve(__dirname,'..'),manifest=JSON.parse(fs.readFileSync(path.jo
 const enabled=manifest.filter(r=>r.pilotEnabled),passed=[],failed=[];
 const read=p=>fs.readFileSync(path.join(B,p),'utf8');
 async function test(name,fn){try{await fn();passed.push(name);}catch(e){failed.push({name,error:e.stack});console.log('FAIL',name,e.message);}}
-function fixture(r,search=''){
+function fixture(r,search='',autoStyles=true){
  const errors=[],vc=new VirtualConsole();vc.on('jsdomError',e=>errors.push(e.message));
  const dom=new JSDOM('<!doctype html><html><head><title>Native</title></head><body><header>Header</header><div id="'+r.pageId+'" class="page-opened" style="display:flex!important">Native page</div><footer>Footer</footer></body></html>',{url:'https://'+r.hosts[0]+r.paths[0]+search,runScripts:'outside-only',pretendToBeVisual:true,virtualConsole:vc});
  const w=dom.window,timers=new Map(),timeouts=new Map(),observers=new Set();let id=0;
  w.setInterval=fn=>{timers.set(++id,fn);return id;};w.clearInterval=n=>timers.delete(n);w.setTimeout=fn=>{timeouts.set(++id,fn);return id;};w.clearTimeout=n=>timeouts.delete(n);
  class Observer{constructor(fn){this.fn=fn;}observe(){observers.add(this);}unobserve(){}disconnect(){observers.delete(this);}}
  w.IntersectionObserver=w.MutationObserver=Observer;w.matchMedia=()=>({matches:false});
+ const headAppend=w.document.head.append.bind(w.document.head);w.document.head.append=(...nodes)=>{headAppend(...nodes);for(const n of nodes)if(autoStyles&&n.tagName==='LINK'&&n.rel==='stylesheet')Promise.resolve().then(()=>n.onload?.());};
  return {dom,w,timers,timeouts,observers,errors,close:()=>dom.window.close(),go:p=>w.history.pushState({},'',p)};
 }
 async function pilot(f,r){f.w.eval(read('runtime/core.js'));f.w.eval(read('runtime/adapters/'+r.id+'.js'));const app=f.w.YCSiteCore.install({window:f.w,manifest,loadAdapter:r=>f.w.YCSiteAdapters[r.id]});await app.ready();assert.equal(app.inspect().errors.length,0);return app;}
@@ -79,6 +80,19 @@ function compact(root){return root.innerHTML;}
  });
  await test('Bootstrap: invalid manifest fails before loading or hiding content',async()=>{
   const f=await bootFixture({badManifest:true});await assert.rejects(f.w.YCSitePilot.start({baseUrl:'https://changgyupark.github.io/yc-sme/site-core/runtime/bootstrap.js'}),/Invalid page manifest/);assert.equal(f.downloads.length,0);f.close();
+ });
+ async function pendingStyle(){const r=enabled[0],f=fixture(r,'',false);f.w.eval(read('runtime/core.js'));f.w.eval(read('runtime/adapters/'+r.id+'.js'));const app=f.w.YCSiteCore.install({window:f.w,manifest,loadAdapter:r=>f.w.YCSiteAdapters[r.id]});for(let i=0;i<8;i++)await Promise.resolve();const link=f.w.document.querySelector('link[rel="stylesheet"]');assert.ok(link);return {...f,r,app,link};}
+ await test('CSS delay: keep native content visible until stylesheet is ready',async()=>{
+  const f=await pendingStyle();assert.equal(f.w.document.getElementById(f.r.rootId),null);assert.equal(f.w.document.getElementById(f.r.pageId).style.display,'flex');f.link.onload();await f.app.ready();assert.ok(f.w.document.getElementById(f.r.rootId));f.app.destroy();assert.equal(f.timeouts.size,0);f.close();
+ });
+ await test('CSS failure: no unstyled root or hidden native content remains',async()=>{
+  const f=await pendingStyle();f.link.onerror();await f.app.ready();assert.equal(f.w.document.getElementById(f.r.rootId),null);assert.equal(f.w.document.getElementById(f.r.pageId).style.display,'flex');assert.equal(f.w.document.querySelectorAll('link[rel="stylesheet"]').length,0);assert.match(f.app.inspect().errors[0],/Stylesheet load failed/);f.app.destroy();assert.equal(f.timeouts.size,0);f.close();
+ });
+ await test('CSS timeout: bounded failure cleans stylesheet and route state',async()=>{
+  const f=await pendingStyle();for(const fn of [...f.timeouts.values()])fn();await f.app.ready();assert.equal(f.w.document.getElementById(f.r.rootId),null);assert.match(f.app.inspect().errors[0],/Stylesheet load timeout/);assert.equal(f.timeouts.size,0);f.app.destroy();f.close();
+ });
+ await test('Leaving during CSS download aborts the old page without resurrection',async()=>{
+  const f=await pendingStyle(),old=f.app.ready();f.go('/__native');await f.app.sync();await old;assert.equal(f.w.document.getElementById(f.r.rootId),null);assert.equal(f.w.document.querySelectorAll('link[rel="stylesheet"]').length,0);assert.equal(f.timeouts.size,0);assert.equal(f.app.inspect().errors.length,0);f.app.destroy();f.close();
  });
  const result={date:'2026-12-09',scope:'JSDOM: actual 3-page source comparison and shared bootstrap behavior',passed:passed.length,failed:failed.length,tests:passed,failures:failed};
  fs.writeFileSync(path.join(B,'evidence/pilot-test-results.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));if(failed.length)process.exitCode=1;

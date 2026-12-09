@@ -7,7 +7,7 @@ function declarations(id){
  function visit(n){if(!n||typeof n!=='object')return;if(n.type==='VariableDeclarator'&&n.id.type==='Identifier')vars.set(n.id.name,n.init);if(n.type==='FunctionDeclaration')functions.set(n.id.name,n);for(const [k,v]of Object.entries(n)){if(k==='loc')continue;if(Array.isArray(v))v.forEach(visit);else if(v&&typeof v==='object')visit(v);}}
  visit(tree);return {s,vars,functions,raw:n=>s.content.slice(n.start,n.end)};
 }
-function emit(id,body){fs.writeFileSync(path.join(B,'runtime/adapters',id+'.js'),`/* Lifecycle port; source blob ${snapshot(id).sha}. */\n(function(w){'use strict';\nconst document=w.document;\nw.YCSiteAdapters=w.YCSiteAdapters||{};\nw.YCSiteAdapters[${JSON.stringify(id)}]={lifecycleVersion:1,mount(ctx){\n${body}\n}};\n})(window);\n`);}
+function emit(id,body){fs.writeFileSync(path.join(B,'runtime/adapters',id+'.js'),`/* Lifecycle port; source blob ${snapshot(id).sha}. */\n(function(w){'use strict';\nconst document=w.document;\nw.YCSiteAdapters=w.YCSiteAdapters||{};\nw.YCSiteAdapters[${JSON.stringify(id)}]={lifecycleVersion:1,async mount(ctx){\n${body.replace(/ctx\.scope\.stylesheet\(ctx\.route\.styleUrl\);/g,'await ctx.scope.stylesheetReady(ctx.route.styleUrl);')}\n}};\n})(window);\n`);}
 let d=declarations('yc-sme');
 emit('yc-sme',`const CONTENT=${d.raw(d.vars.get('CONTENT'))};
 ctx.scope.stylesheet(ctx.route.styleUrl);

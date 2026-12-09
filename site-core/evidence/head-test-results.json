@@ -1,0 +1,14 @@
+{
+  "passed": 8,
+  "failed": 0,
+  "tests": [
+    "YC: only migrated JS/CSS removed, unrelated scripts and inline source byte-preserved",
+    "METAUNIX: multiline/single-quoted managed attributes handled",
+    "ENCY: all duplicate old pairs removed together",
+    "Already migrated input is idempotent without changing surrounding code",
+    "Wrong-site input is rejected instead of replacing unrelated code",
+    "Whole server-generated HTML is rejected",
+    "Missing old CSS or JS is rejected for inspection",
+    "Truncated script cannot consume unrelated trailing code"
+  ]
+}

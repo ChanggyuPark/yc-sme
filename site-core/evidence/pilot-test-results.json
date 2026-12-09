@@ -1,7 +1,7 @@
 {
   "date": "2026-12-09",
   "scope": "JSDOM: actual 3-page source comparison and shared bootstrap behavior",
-  "passed": 16,
+  "passed": 20,
   "failed": 0,
   "tests": [
     "yc-sme: existing rendered markup and asset destinations preserved",
@@ -19,7 +19,11 @@
     "Bootstrap: native route downloads no page adapter; SPA entry then loads one",
     "Bootstrap: legacy HEAD tag blocks activation without changing native page",
     "Bootstrap: failed download rejects and permits a new boot attempt",
-    "Bootstrap: invalid manifest fails before loading or hiding content"
+    "Bootstrap: invalid manifest fails before loading or hiding content",
+    "CSS delay: keep native content visible until stylesheet is ready",
+    "CSS failure: no unstyled root or hidden native content remains",
+    "CSS timeout: bounded failure cleans stylesheet and route state",
+    "Leaving during CSS download aborts the old page without resurrection"
   ],
   "failures": []
 }
