@@ -13,3 +13,11 @@ jobs:
         with:
           node-version: '22'
       - run: node --check site-core/runtime/adapters/yc-smartdash.js && node --check site-core/runtime/adapters/ency-dental-technician.js
+      - name: Install isolated HEAD test dependencies
+        run: npm --prefix site-core install --ignore-scripts --no-audit --no-fund
+      - name: Check original manifest and adapters
+        run: npm --prefix site-core run check
+      - name: Verify original HEAD migration and candidate integration
+        run: |
+          node site-core/tests/head.test.cjs
+          node site-core/tests/phase2-head-integration.test.cjs

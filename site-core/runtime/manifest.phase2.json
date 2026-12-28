@@ -1,0 +1,198 @@
+[
+  {
+    "id": "yc-sme",
+    "hosts": [
+      "www.ycgroup.co.kr",
+      "ycgroup.co.kr"
+    ],
+    "paths": [
+      "/sme-voucher"
+    ],
+    "pageId": "page2766217",
+    "rootId": "yc-sme-landing",
+    "css": "sme.css",
+    "js": "sme.js",
+    "previousCommit": "2e4597f3600cf2d62d2a0c79b78c01d94c962896",
+    "canonical": "https://www.ycgroup.co.kr/sme-voucher",
+    "previousIsolation": "Root CSS",
+    "utmKey": "yc_voucher_utm",
+    "commit": "2e4597f3600cf2d62d2a0c79b78c01d94c962896",
+    "requireActive": true,
+    "styleUrl": "https://changgyupark.github.io/yc-sme/sme.css",
+    "adapterStatus": "ported-pilot",
+    "seo": {
+      "title": "2027 중소기업 혁신바우처 | (주)YC코퍼레이션 (와이씨코퍼레이션)",
+      "description": "2027년 중소기업 혁신바우처 사업 준비를 위한 YC코퍼레이션 사전 상담. 시제품 제작·생산관리 시스템(MES) 구축 분야와 신청 자격·지원 절차를 확인하세요.",
+      "canonical": "https://www.ycgroup.co.kr/sme-voucher",
+      "image": "https://contents.sixshop.com/uploadedFiles/69426/default/image_1669019778808.png",
+      "status": "page-specific-draft-20261209"
+    },
+    "utmKeys": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term"
+    ],
+    "pilotEnabled": true,
+    "adapterUrl": "adapters/yc-sme.js",
+    "sourceBlob": "3a0ea850d61f2ca0108026dfc02ed2e091b64bf0",
+    "rootPlacement": "after"
+  },
+  {
+    "id": "yc-smartdash",
+    "hosts": [
+      "www.ycgroup.co.kr",
+      "ycgroup.co.kr"
+    ],
+    "paths": [
+      "/smart-dash"
+    ],
+    "pageId": "page2766614",
+    "rootId": "smart-dash-sixshop-root",
+    "css": "smart-dash.css",
+    "js": "smart-dash.js",
+    "previousCommit": "30b16160c71020b68dab6737389c2beb6cc27a9e",
+    "canonical": "https://www.ycgroup.co.kr/smart-dash",
+    "previousIsolation": "Root CSS",
+    "utmKey": "yc-smart-dash-utm-v1",
+    "commit": "30b16160c71020b68dab6737389c2beb6cc27a9e",
+    "requireActive": true,
+    "styleUrl": "https://changgyupark.github.io/yc-smartdash/smart-dash.css",
+    "adapterStatus": "phase2-verified-candidate",
+    "seo": {
+      "title": "Smart Dash | (주)YC코퍼레이션 (와이씨코퍼레이션)",
+      "description": "디지털 전환(DX) 컨설팅ㅣCAD/CAM/PLM/MES 공급ㅣ스마트 HW, SWㅣ디지털 마케팅 컨설팅",
+      "canonical": "https://www.ycgroup.co.kr/smart-dash",
+      "image": "https://contents.sixshop.com/uploadedFiles/69426/default/image_1669019778808.png",
+      "status": "existing-public-values-not-editorially-optimized"
+    },
+    "utmKeys": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term"
+    ],
+    "pilotEnabled": true,
+    "adapterUrl": "adapters/yc-smartdash.js"
+  },
+  {
+    "id": "metaunix_connected-fab",
+    "hosts": [
+      "www.metaunix.co.kr",
+      "metaunix.co.kr"
+    ],
+    "paths": [
+      "/connected-fab"
+    ],
+    "pageId": "page2767632",
+    "rootId": "metaunix-connected-fab-app",
+    "css": "metaunix-connected-fab.css",
+    "js": "metaunix-connected-fab.js",
+    "previousCommit": "6fb6c93816f1c60cb04fdb5909ab85d048bc139a",
+    "canonical": "https://metaunix.co.kr/connected-fab",
+    "previousIsolation": "Root CSS",
+    "utmKey": "metaunix_connected_fab_utm_v1",
+    "commit": "6fb6c93816f1c60cb04fdb5909ab85d048bc139a",
+    "requireActive": true,
+    "styleUrl": "https://changgyupark.github.io/metaunix_connected-fab/metaunix-connected-fab.css",
+    "adapterStatus": "ported-pilot",
+    "seo": {
+      "title": "AEC × D&M 통합 워크플로우 가이드 | (주)메타유닉스",
+      "description": "건축·건설(AEC)과 제조(D&M)를 연결하는 메타유닉스의 Autodesk 통합 워크플로우. 설계·제조·시공 데이터 연계 사례와 무료 가이드북을 확인하세요.",
+      "canonical": "https://metaunix.co.kr/connected-fab",
+      "image": "https://contents.sixshop.com/uploadedFiles/271633/default/image_1741013433550.png",
+      "status": "page-specific-draft-20261209"
+    },
+    "utmKeys": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term"
+    ],
+    "pilotEnabled": true,
+    "adapterUrl": "adapters/metaunix_connected-fab.js",
+    "sourceBlob": "0e51f82d0492198ccb4417c9c0db172483c6895c",
+    "rootPlacement": "before"
+  },
+  {
+    "id": "fusion-claude-ency",
+    "hosts": [
+      "www.encycadcam.co.kr",
+      "encycadcam.co.kr"
+    ],
+    "paths": [
+      "/fusion-claude-ency"
+    ],
+    "pageId": "page2767228",
+    "rootId": "ency-fusion-claude-app",
+    "css": "fusion-claude-ency.css",
+    "js": "fusion-claude-ency.js",
+    "previousCommit": "09aeef4b6e30a7500a32a07cdaafaa2a06e37120",
+    "canonical": "https://www.encycadcam.co.kr/fusion-claude-ency",
+    "previousIsolation": "Root CSS",
+    "utmKey": "ency_fusion_claude_utm_v1",
+    "commit": "09aeef4b6e30a7500a32a07cdaafaa2a06e37120",
+    "requireActive": true,
+    "styleUrl": "https://changgyupark.github.io/fusion-claude-ency/fusion-claude-ency.css",
+    "adapterStatus": "ported-pilot",
+    "seo": {
+      "title": "AI로 설계하고, ENCY로 가공하다 | ENCY CAM (엔씨캠) | CNC·MCT 가공용 CAM 솔루션",
+      "description": "Claude와 Autodesk Fusion의 AI 설계부터 ENCY CAM 가공경로·시뮬레이션까지. 실제 시연 영상, 기술 가이드북 및 도입 상담을 확인하세요.",
+      "canonical": "https://www.encycadcam.co.kr/fusion-claude-ency",
+      "image": "https://contents.sixshop.com/uploadedFiles/243939/default/image_1731475262347.png",
+      "status": "page-specific-draft-20261209"
+    },
+    "utmKeys": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term"
+    ],
+    "pilotEnabled": true,
+    "adapterUrl": "adapters/fusion-claude-ency.js",
+    "sourceBlob": "80ea128c40384ca1fddc456956ddf46d26d8b0f0",
+    "rootPlacement": "after"
+  },
+  {
+    "id": "ency-dental-technician",
+    "hosts": [
+      "www.encycadcam.co.kr",
+      "encycadcam.co.kr"
+    ],
+    "paths": [
+      "/dental-technician"
+    ],
+    "pageId": "page2769223",
+    "rootId": "ency-dental-technician-app",
+    "css": "ency-dental-technician.css",
+    "js": "ency-dental-technician.js",
+    "previousCommit": "3135d6760b258014575cc5cb6815d7086dd01095",
+    "canonical": "https://www.encycadcam.co.kr/dental-technician",
+    "previousIsolation": "Shadow DOM",
+    "utmKey": "ency-dental-technician-utm",
+    "commit": "5c4987f4b8bad920266cf49a871000097a026b64",
+    "requireActive": true,
+    "styleUrl": "https://changgyupark.github.io/ency-dental-technician/ency-dental-technician.css",
+    "adapterStatus": "phase2-verified-candidate",
+    "seo": {
+      "title": "치과기공 | ENCY CAM (엔씨캠) | CNC·MCT 가공용 CAM 솔루션",
+      "description": "ENCY KOREA는 CNC·MCT 가공을 위한 ENCY CAM, NC 시뮬레이션, 로봇 오프라인 프로그래밍 솔루션과 교육·기술지원을 제공합니다.",
+      "canonical": "https://www.encycadcam.co.kr/dental-technician",
+      "image": "https://contents.sixshop.com/uploadedFiles/243939/default/image_1731475262347.png",
+      "status": "existing-public-values-not-editorially-optimized"
+    },
+    "utmKeys": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term"
+    ],
+    "pilotEnabled": true,
+    "adapterUrl": "adapters/ency-dental-technician.js"
+  }
+]
