@@ -1,0 +1,15 @@
+name: Phase 2 checks
+on:
+  push:
+    branches: ['test/site-core-phase2']
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check site-core/runtime/adapters/yc-smartdash.js && node --check site-core/runtime/adapters/ency-dental-technician.js
