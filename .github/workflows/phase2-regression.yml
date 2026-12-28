@@ -1,0 +1,50 @@
+name: Phase 2 legacy vs adapter regression
+on:
+  push:
+    branches: ['test/site-core-phase2']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    if: github.ref == 'refs/heads/test/site-core-phase2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Checkout pinned Smart Dash original
+        uses: actions/checkout@v4
+        with:
+          repository: ChanggyuPark/yc-smartdash
+          ref: 30b16160c71020b68dab6737389c2beb6cc27a9e
+          path: legacy/yc-smartdash
+          persist-credentials: false
+      - name: Checkout pinned ENCY dental original
+        uses: actions/checkout@v4
+        with:
+          repository: ChanggyuPark/ency-dental-technician
+          ref: 5c4987f4b8bad920266cf49a871000097a026b64
+          path: legacy/ency-dental-technician
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts playwright@1.51.1 pngjs@7.0.0
+      - run: npx playwright install --with-deps chromium
+      - name: Run legacy vs adapter PC and mobile comparison
+        run: node site-core/tests/phase2-regression.cjs
+      - name: Record regression summary
+        if: always()
+        run: |
+          if test -f phase2-regression-results/report.json; then
+            node -e 'const r=require("./phase2-regression-results/report.json"); console.log("## Phase 2 regression\n\nPassed: "+r.passed+" / "+r.comparisons.length+"\n\n| Page | Viewport | Result | Initial different pixels | Interactive different pixels |\n| --- | --- | --- | ---: | ---: |"); for(const x of r.comparisons) console.log("| "+x.id+" | "+x.device+" | "+x.status+" | "+(x.visual.initial?.differentPixels??"n/a")+" | "+(x.visual.after?.differentPixels??"n/a")+" |");' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase2-regression-results
+          path: phase2-regression-results/
+          if-no-files-found: warn
+          retention-days: 14
