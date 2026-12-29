@@ -21,3 +21,6 @@ jobs:
         run: |
           node site-core/tests/head.test.cjs
           node site-core/tests/phase2-head-integration.test.cjs
+      - name: Verify ENCY Phase 4 HEAD migration and rollback copy
+        run: node --test site-core/tests/ency-head-rollout.test.cjs
+
