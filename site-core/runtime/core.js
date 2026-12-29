@@ -66,6 +66,11 @@
       if(Object.keys(fresh).length){saved=fresh;try{win.sessionStorage.setItem(key,JSON.stringify(saved));}catch{}}
       return Object.fromEntries(keys.filter(k=>Object.hasOwn(saved,k)).map(k=>[k,saved[k]]));
     }
+    if(route.utmMode==='latest-nonempty-presence'){
+      for(const k of keys){const v=incoming.get(k);if(v)fresh[k]=v;}
+      if(keys.some(k=>incoming.has(k))){saved=fresh;try{win.sessionStorage.setItem(key,JSON.stringify(saved));}catch{}}
+      return Object.fromEntries(keys.filter(k=>typeof saved[k]==='string'&&saved[k]).map(k=>[k,saved[k]]));
+    }
     for(const k of keys){const v=incoming.get(k);if(v!==null&&v.trim())fresh[k]=v;}
     if(Object.keys(fresh).length||(route.utmResetOnPresence===true&&keys.some(k=>incoming.has(k)))){saved=fresh;try{win.sessionStorage.setItem(key,JSON.stringify(saved));}catch{}}
     return Object.fromEntries(keys.filter(k=>typeof saved[k]==='string'&&saved[k]).map(k=>[k,saved[k]]));
@@ -156,6 +161,7 @@
         if(!valid(record)||!mountedRoot)return;
         // A click can arrive before the polling loop sees a changed query.
         if(record.search!==win.location.search){record.search=win.location.search;record.utm=captureUtm(win,route);}
+        if(route.formLinkMode==='adapter')return; // Preserve route-specific prefills and original URL rules.
         for(const e of mountedRoot.querySelectorAll('a[href],iframe[src]')){
           const attr=e.tagName==='IFRAME'?'src':'href';if(!originals.has(e))originals.set(e,e.getAttribute(attr));
           const next=formUrl(win,route,originals.get(e),record.utm);if(e.getAttribute(attr)!==next)e.setAttribute(attr,next);
@@ -182,4 +188,5 @@
   }
   global.YCSiteCore={install,resolve,captureUtm,formUrl};
 })(window);
+
 

@@ -1,0 +1,49 @@
+name: Site Core Phase 5 CAD CAM regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [test/site-core-phase2]
+    paths:
+      - 'site-core/runtime/manifest.phase5.json'
+      - 'site-core/runtime/core.js'
+      - 'site-core/runtime/adapters/yc-fusion.js'
+      - 'site-core/runtime/adapters/ency-Defense-Industry.js'
+      - 'site-core/runtime/adapters/fusion-claude-ency-edu.js'
+      - 'site-core/tests/phase5-*.cjs'
+      - '.github/workflows/site-core-phase5-cadcam.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ChanggyuPark/yc-fusion
+          ref: 6f769d97584e56d01aaf5acbaff08749a57ab892
+          path: legacy/yc-fusion
+      - uses: actions/checkout@v4
+        with:
+          repository: ChanggyuPark/ency-Defense-Industry
+          ref: e7489bb38ddc4810348a43ece3bdf3c55085851f
+          path: legacy/ency-Defense-Industry
+      - uses: actions/checkout@v4
+        with:
+          repository: ChanggyuPark/fusion-claude-ency-edu
+          ref: 1ebb4b4e2aef403ddbcde53432d1d7871a0e5288
+          path: legacy/fusion-claude-ency-edu
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test site-core/tests/phase5-utm.test.cjs
+      - run: npm install --no-save playwright pngjs
+      - run: npx playwright install --with-deps chromium
+      - run: node site-core/tests/phase5-cadcam-regression.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase5-cadcam-regression-results
+          path: phase5-results
+          if-no-files-found: ignore
