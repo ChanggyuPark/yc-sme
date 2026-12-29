@@ -53,7 +53,7 @@
     let saved={};try{const x=JSON.parse(win.sessionStorage.getItem(key)||'{}');if(x&&typeof x==='object'&&!Array.isArray(x))saved=x;}catch{}
     const incoming=new win.URLSearchParams(win.location.search),fresh={};
     for(const k of keys){const v=incoming.get(k);if(v!==null&&v.trim())fresh[k]=v;}
-    if(Object.keys(fresh).length){saved=fresh;try{win.sessionStorage.setItem(key,JSON.stringify(saved));}catch{}}
+    if(Object.keys(fresh).length||(route.utmResetOnPresence===true&&keys.some(k=>incoming.has(k)))){saved=fresh;try{win.sessionStorage.setItem(key,JSON.stringify(saved));}catch{}}
     return Object.fromEntries(keys.filter(k=>typeof saved[k]==='string'&&saved[k]).map(k=>[k,saved[k]]));
   }
   function formUrl(win,route,raw,utm){

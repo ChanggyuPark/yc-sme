@@ -1,0 +1,70 @@
+name: Phase 3 Smart solutions regression
+on:
+  push:
+    branches: ['test/site-core-phase2']
+    paths:
+      - 'site-core/runtime/**'
+      - 'site-core/tests/phase3*'
+      - 'site-core/tools/phase3-head.cjs'
+      - '.github/workflows/phase3-regression.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    if: github.ref == 'refs/heads/test/site-core-phase2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Checkout pinned yc-smartcarbon original
+        uses: actions/checkout@v4
+        with:
+          repository: ChanggyuPark/yc-smartcarbon
+          ref: 5d9760aa4214e1400fde5ae432b077c77b640390
+          path: legacy/yc-smartcarbon
+          persist-credentials: false
+      - name: Checkout pinned yc-smartsafe original
+        uses: actions/checkout@v4
+        with:
+          repository: ChanggyuPark/yc-smartsafe
+          ref: cf1e8208fe9629ae1c3109c4ef72cac556189910
+          path: legacy/yc-smartsafe
+          persist-credentials: false
+      - name: Checkout pinned yc-smartlift original
+        uses: actions/checkout@v4
+        with:
+          repository: ChanggyuPark/yc-smartlift
+          ref: 9fd02c46098946115f492e75c7c630cd09c5f368
+          path: legacy/yc-smartlift
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install test dependencies
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.51.1 pngjs@7.0.0
+          npm --prefix site-core install --ignore-scripts --no-audit --no-fund
+      - name: Validate candidate HEAD and adapter syntax
+        run: |
+          node --test site-core/tests/phase3-head.test.cjs
+          node --check site-core/runtime/core.js
+          for f in yc-smartcarbon yc-smartsafe yc-smartlift; do node --check "site-core/runtime/adapters/$f.js"; done
+      - run: npx playwright install --with-deps chromium
+      - name: Compare original and candidate at PC and mobile sizes
+        run: node site-core/tests/phase3-regression.cjs
+      - name: Summarize results
+        if: always()
+        run: |
+          if test -f phase3-regression-results/report.json; then
+            node -e 'const r=require("./phase3-regression-results/report.json"); console.log("## Phase 3 regression\n\nPassed: "+r.passed+" / "+r.comparisons.length+"\n\n| Page | Viewport | Result | Initial different pixels | Interactive different pixels |\n| --- | --- | --- | ---: | ---: |"); for(const x of r.comparisons) console.log("| "+x.id+" | "+x.device+" | "+x.status+" | "+(x.visual.initial?.differentPixels??"n/a")+" | "+(x.visual.after?.differentPixels??"n/a")+" |");' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase3-regression-results
+          path: phase3-regression-results/
+          if-no-files-found: warn
+          retention-days: 14
