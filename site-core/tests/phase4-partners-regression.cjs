@@ -90,10 +90,17 @@ async function interact(state,r,candidate){
  const form=root.locator('form'),button=form.locator('[type=submit]'),status=root.locator(agent?'#ap-status':'#partnerSubmitStatus');
  const faq=root.locator('.faq-q');
  if(await faq.count()){
-  await faq.first().click();assert.equal(await faq.first().evaluate(e=>e.parentElement.classList.contains('open')),true);
+  // Both pinned originals intentionally render the first question open.
+  const isOpen=locator=>locator.evaluate(e=>e.parentElement.classList.contains('open'));
+  assert.equal(await isOpen(faq.first()),true,'first question is initially expanded');
+  await faq.first().click();
+  assert.equal(await isOpen(faq.first()),false,'click closes the initially expanded question');
+  await faq.first().click();
+  assert.equal(await isOpen(faq.first()),true,'second click reopens the question');
   if(await faq.count()>1){
-   await faq.nth(1).click();assert.equal(await faq.first().evaluate(e=>e.parentElement.classList.contains('open')),false);
-   assert.equal(await faq.nth(1).evaluate(e=>e.parentElement.classList.contains('open')),true);
+   await faq.nth(1).click();
+   assert.equal(await isOpen(faq.first()),false,'opening second question closes first');
+   assert.equal(await isOpen(faq.nth(1)),true,'second question expands');
   }
  }
  // Use native validation; an empty form must not send any request.
@@ -167,7 +174,7 @@ async function lifecycle(state,r){
     console.log('PASS '+r.id+' '+viewport.width+'px');results.push({label,status:'pass'});
    }catch(e){
     results.push({label,status:'fail',error:String(e.message)});
-    console.error('FAIL '+label+': '+e.message);
+    console.error('FAIL '+label+': '+(e.stack||e.message));
     for(const [name,state] of [['legacy',old],['candidate',next]])if(state){
      const snapshot=await state.page.evaluate(r=>({url:location.pathname,title:document.title,rootCount:document.querySelectorAll('#'+r.rootId).length,pageVisible:document.getElementById(r.pageId)?.getBoundingClientRect().height>0,errors:window.__qaApp?.inspect().errors||[],testPosts:window.__qaPosts?.length||0}),r).catch(()=>null);
      fs.writeFileSync(path.join(output,label+'-'+name+'-state.json'),JSON.stringify(snapshot,null,2));
