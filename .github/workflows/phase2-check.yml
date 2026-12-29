@@ -23,4 +23,5 @@ jobs:
           node site-core/tests/phase2-head-integration.test.cjs
       - name: Verify ENCY Phase 4 HEAD migration and rollback copy
         run: node --test site-core/tests/ency-head-rollout.test.cjs
-
+      - name: Verify Phase 5 HEAD dry run and rollback
+        run: python3 site-core/tests/phase5-head-test.py
