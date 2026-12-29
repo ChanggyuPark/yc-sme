@@ -52,6 +52,20 @@
     const keys=route.utmKeys||DEFAULT_UTM,key=route.utmKey||'yc-site-core:'+route.id+':utm';
     let saved={};try{const x=JSON.parse(win.sessionStorage.getItem(key)||'{}');if(x&&typeof x==='object'&&!Array.isArray(x))saved=x;}catch{}
     const incoming=new win.URLSearchParams(win.location.search),fresh={};
+    // Opt-in legacy attribution contracts. Existing routes keep their policy.
+    if(route.utmMode==='first-sitewide'){
+      const initial=Object.fromEntries(keys.map(k=>[k,String(incoming.get(k)||'').trim()]));
+      try{
+        const raw=win.sessionStorage.getItem(key);
+        if(!raw&&Object.values(initial).some(Boolean)){win.sessionStorage.setItem(key,JSON.stringify(initial));saved=initial;}
+      }catch{}
+      return Object.fromEntries(keys.map(k=>[k,String(saved[k]||'')]));
+    }
+    if(route.utmMode==='latest-explicit'){
+      for(const k of keys)if(incoming.has(k))fresh[k]=incoming.get(k);
+      if(Object.keys(fresh).length){saved=fresh;try{win.sessionStorage.setItem(key,JSON.stringify(saved));}catch{}}
+      return Object.fromEntries(keys.filter(k=>Object.hasOwn(saved,k)).map(k=>[k,saved[k]]));
+    }
     for(const k of keys){const v=incoming.get(k);if(v!==null&&v.trim())fresh[k]=v;}
     if(Object.keys(fresh).length||(route.utmResetOnPresence===true&&keys.some(k=>incoming.has(k)))){saved=fresh;try{win.sessionStorage.setItem(key,JSON.stringify(saved));}catch{}}
     return Object.fromEntries(keys.filter(k=>typeof saved[k]==='string'&&saved[k]).map(k=>[k,saved[k]]));
@@ -109,6 +123,8 @@
     if(!Array.isArray(manifest)||typeof loadAdapter!=='function')throw new TypeError('manifest and lifecycle adapter loader required');
     let current=null,blocked=null,timer=null,version=0,stopped=false,wait=Promise.resolve();
     const errors=[],requests=[];
+    let lastSitewideSearch=null;
+    const firstTouchRoutes=manifest.filter(r=>r.utmMode==='first-sitewide'&&r.hosts.includes(win.location.hostname));
     function report(e){if(e?.name==='AbortError')return;errors.push(String(e?.message||e));options.onError?.(e);}
     function teardown(){
       if(!current)return;const old=current;current=null;old.controller.abort();
@@ -118,6 +134,11 @@
     function valid(record){return !stopped&&current===record&&!record.controller.signal.aborted;}
     function sync(){
       if(stopped)return wait;
+      if(lastSitewideSearch!==win.location.search){
+        lastSitewideSearch=win.location.search;
+        const seen=new Set();
+        for(const r of firstTouchRoutes){if(seen.has(r.utmKey))continue;seen.add(r.utmKey);captureUtm(win,r);}
+      }
       const desired=resolve(win,manifest);
       if(desired&&blocked?.route===desired.route&&blocked.page===desired.page)return wait;
       if(!desired||blocked?.route!==desired.route||blocked.page!==desired.page)blocked=null;
@@ -161,3 +182,4 @@
   }
   global.YCSiteCore={install,resolve,captureUtm,formUrl};
 })(window);
+

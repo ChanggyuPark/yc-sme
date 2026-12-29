@@ -1,0 +1,49 @@
+name: Site Core Phase 4 ENCY Partner regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [test/site-core-phase2]
+    paths:
+      - 'site-core/runtime/manifest.phase4.json'
+      - 'site-core/runtime/core.js'
+      - 'site-core/runtime/adapters/partner_program.js'
+      - 'site-core/runtime/adapters/ency_equipment_partner.js'
+      - 'site-core/runtime/adapters/ency_agent_partner.js'
+      - 'site-core/tests/phase4-*.cjs'
+      - '.github/workflows/site-core-phase4-partners.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ChanggyuPark/partner_program
+          ref: 4d2fa9aa31097a833e1d25b81a94d6bafde113a0
+          path: legacy/partner_program
+      - uses: actions/checkout@v4
+        with:
+          repository: ChanggyuPark/ency_equipment_partner
+          ref: 6926f4a252a735426a1093af675f531dc586f16d
+          path: legacy/ency_equipment_partner
+      - uses: actions/checkout@v4
+        with:
+          repository: ChanggyuPark/ency_agent_partner
+          ref: 6a2c6ca993ecb80e1f5cfc57db199b383f65c3d8
+          path: legacy/ency_agent_partner
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test site-core/tests/phase4-utm.test.cjs
+      - run: npm install --no-save playwright pngjs
+      - run: npx playwright install --with-deps chromium
+      - run: node site-core/tests/phase4-partners-regression.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase4-partner-regression-results
+          path: phase4-results
+          if-no-files-found: ignore
