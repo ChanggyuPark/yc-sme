@@ -110,7 +110,19 @@ async function interact(state,r,candidate){
   if(await el.count())await el.fill(field==='phone'?'01012345678':field==='email'?'qa@example.invalid':'QA '+field);
  }
  assert.equal(await form.locator('[name=phone]').inputValue(),'010-1234-5678');
- const radio=form.locator('input[type=radio][name=partner_type]');if(await radio.count())await radio.first().check();
+ const radio=form.locator('input[type=radio][name=partner_type]');
+ if(await radio.count()){
+  // Original CSS intentionally hides the native radio; the adjacent span is the visible choice.
+  await radio.first().locator('xpath=following-sibling::span[1]').click();
+  assert.equal(await radio.first().isChecked(),true,'visible partner choice checks its native radio');
+  if(await radio.count()>1){
+   await radio.nth(1).locator('xpath=following-sibling::span[1]').click();
+   assert.equal(await radio.nth(1).isChecked(),true,'second visible choice becomes selected');
+   assert.equal(await radio.first().isChecked(),false,'previous partner choice is cleared');
+   await radio.first().locator('xpath=following-sibling::span[1]').click();
+   assert.equal(await radio.first().isChecked(),true,'first partner choice can be selected again');
+  }
+ }
  await button.click();assert.equal(await page.evaluate(()=>window.__qaPosts.length),0);
  await form.locator('[name=privacy_agree]').check();
  await page.evaluate(q=>history.replaceState({},'',location.pathname+q),second);
