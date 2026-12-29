@@ -1,0 +1,55 @@
+name: Site Core Phase 6 Smart Factory regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [test/site-core-phase2]
+    paths:
+      - 'site-core/runtime/manifest.phase6.json'
+      - 'site-core/runtime/core.js'
+      - 'site-core/runtime/adapters/yc-smartfactory.js'
+      - 'site-core/runtime/adapters/smart-factory-gyeongnam.js'
+      - 'site-core/runtime/adapters/smart-factory-jeonnam.js'
+      - 'site-core/runtime/adapters/yc-smartfactory-2027.js'
+      - 'site-core/tests/phase6-*.cjs'
+      - '.github/workflows/site-core-phase6-smartfactory.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ChanggyuPark/yc-smartfactory
+          ref: f4d1af020f7e7383993ba25f4d5e8a31375ec077
+          path: legacy/yc-smartfactory
+      - uses: actions/checkout@v4
+        with:
+          repository: ChanggyuPark/smart-factory-gyeongnam
+          ref: 1461be1840dbe6caa8d79a5fd7b70005cf4a7eb1
+          path: legacy/smart-factory-gyeongnam
+      - uses: actions/checkout@v4
+        with:
+          repository: ChanggyuPark/smart-factory-jeonnam
+          ref: af73b1ebc0827e3a81cc4f21eaebe84e36c76204
+          path: legacy/smart-factory-jeonnam
+      - uses: actions/checkout@v4
+        with:
+          repository: ChanggyuPark/yc-smartfactory-2027
+          ref: 7fb02ac91a1b025bb03ff691c397e211d237cded
+          path: legacy/yc-smartfactory-2027
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test site-core/tests/phase6-smartfactory-unit.cjs
+      - run: npm install --no-save playwright pngjs
+      - run: npx playwright install --with-deps chromium
+      - run: node site-core/tests/phase6-smartfactory-regression.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase6-smartfactory-regression-results
+          path: phase6-results
+          if-no-files-found: ignore

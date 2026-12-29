@@ -1,0 +1,886 @@
+[
+  {
+    "id": "yc-sme",
+    "hosts": [
+      "www.ycgroup.co.kr",
+      "ycgroup.co.kr"
+    ],
+    "paths": [
+      "/sme-voucher"
+    ],
+    "pageId": "page2766217",
+    "rootId": "yc-sme-landing",
+    "css": "sme.css",
+    "js": "sme.js",
+    "previousCommit": "2e4597f3600cf2d62d2a0c79b78c01d94c962896",
+    "canonical": "https://www.ycgroup.co.kr/sme-voucher",
+    "previousIsolation": "Root CSS",
+    "utmKey": "yc_voucher_utm",
+    "commit": "2e4597f3600cf2d62d2a0c79b78c01d94c962896",
+    "requireActive": true,
+    "styleUrl": "https://changgyupark.github.io/yc-sme/sme.css",
+    "adapterStatus": "ported-pilot",
+    "seo": {
+      "title": "2027 중소기업 혁신바우처 | (주)YC코퍼레이션 (와이씨코퍼레이션)",
+      "description": "2027년 중소기업 혁신바우처 사업 준비를 위한 YC코퍼레이션 사전 상담. 시제품 제작·생산관리 시스템(MES) 구축 분야와 신청 자격·지원 절차를 확인하세요.",
+      "canonical": "https://www.ycgroup.co.kr/sme-voucher",
+      "image": "https://contents.sixshop.com/uploadedFiles/69426/default/image_1669019778808.png",
+      "status": "page-specific-draft-20261209"
+    },
+    "utmKeys": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term"
+    ],
+    "pilotEnabled": true,
+    "adapterUrl": "adapters/yc-sme.js",
+    "sourceBlob": "3a0ea850d61f2ca0108026dfc02ed2e091b64bf0",
+    "rootPlacement": "after"
+  },
+  {
+    "id": "yc-smartdash",
+    "hosts": [
+      "www.ycgroup.co.kr",
+      "ycgroup.co.kr"
+    ],
+    "paths": [
+      "/smart-dash"
+    ],
+    "pageId": "page2766614",
+    "rootId": "smart-dash-sixshop-root",
+    "css": "smart-dash.css",
+    "js": "smart-dash.js",
+    "previousCommit": "30b16160c71020b68dab6737389c2beb6cc27a9e",
+    "canonical": "https://www.ycgroup.co.kr/smart-dash",
+    "previousIsolation": "Root CSS",
+    "utmKey": "yc-smart-dash-utm-v1",
+    "commit": "30b16160c71020b68dab6737389c2beb6cc27a9e",
+    "requireActive": true,
+    "styleUrl": "https://changgyupark.github.io/yc-smartdash/smart-dash.css",
+    "adapterStatus": "phase2-verified-candidate",
+    "seo": {
+      "title": "Smart Dash | (주)YC코퍼레이션 (와이씨코퍼레이션)",
+      "description": "디지털 전환(DX) 컨설팅ㅣCAD/CAM/PLM/MES 공급ㅣ스마트 HW, SWㅣ디지털 마케팅 컨설팅",
+      "canonical": "https://www.ycgroup.co.kr/smart-dash",
+      "image": "https://contents.sixshop.com/uploadedFiles/69426/default/image_1669019778808.png",
+      "status": "existing-public-values-not-editorially-optimized"
+    },
+    "utmKeys": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term"
+    ],
+    "pilotEnabled": true,
+    "adapterUrl": "adapters/yc-smartdash.js"
+  },
+  {
+    "id": "metaunix_connected-fab",
+    "hosts": [
+      "www.metaunix.co.kr",
+      "metaunix.co.kr"
+    ],
+    "paths": [
+      "/connected-fab"
+    ],
+    "pageId": "page2767632",
+    "rootId": "metaunix-connected-fab-app",
+    "css": "metaunix-connected-fab.css",
+    "js": "metaunix-connected-fab.js",
+    "previousCommit": "6fb6c93816f1c60cb04fdb5909ab85d048bc139a",
+    "canonical": "https://metaunix.co.kr/connected-fab",
+    "previousIsolation": "Root CSS",
+    "utmKey": "metaunix_connected_fab_utm_v1",
+    "commit": "6fb6c93816f1c60cb04fdb5909ab85d048bc139a",
+    "requireActive": true,
+    "styleUrl": "https://changgyupark.github.io/metaunix_connected-fab/metaunix-connected-fab.css",
+    "adapterStatus": "ported-pilot",
+    "seo": {
+      "title": "AEC × D&M 통합 워크플로우 가이드 | (주)메타유닉스",
+      "description": "건축·건설(AEC)과 제조(D&M)를 연결하는 메타유닉스의 Autodesk 통합 워크플로우. 설계·제조·시공 데이터 연계 사례와 무료 가이드북을 확인하세요.",
+      "canonical": "https://metaunix.co.kr/connected-fab",
+      "image": "https://contents.sixshop.com/uploadedFiles/271633/default/image_1741013433550.png",
+      "status": "page-specific-draft-20261209"
+    },
+    "utmKeys": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term"
+    ],
+    "pilotEnabled": true,
+    "adapterUrl": "adapters/metaunix_connected-fab.js",
+    "sourceBlob": "0e51f82d0492198ccb4417c9c0db172483c6895c",
+    "rootPlacement": "before"
+  },
+  {
+    "id": "fusion-claude-ency",
+    "hosts": [
+      "www.encycadcam.co.kr",
+      "encycadcam.co.kr"
+    ],
+    "paths": [
+      "/fusion-claude-ency"
+    ],
+    "pageId": "page2767228",
+    "rootId": "ency-fusion-claude-app",
+    "css": "fusion-claude-ency.css",
+    "js": "fusion-claude-ency.js",
+    "previousCommit": "09aeef4b6e30a7500a32a07cdaafaa2a06e37120",
+    "canonical": "https://www.encycadcam.co.kr/fusion-claude-ency",
+    "previousIsolation": "Root CSS",
+    "utmKey": "ency_fusion_claude_utm_v1",
+    "commit": "09aeef4b6e30a7500a32a07cdaafaa2a06e37120",
+    "requireActive": true,
+    "styleUrl": "https://changgyupark.github.io/fusion-claude-ency/fusion-claude-ency.css",
+    "adapterStatus": "ported-pilot",
+    "seo": {
+      "title": "AI로 설계하고, ENCY로 가공하다 | ENCY CAM (엔씨캠) | CNC·MCT 가공용 CAM 솔루션",
+      "description": "Claude와 Autodesk Fusion의 AI 설계부터 ENCY CAM 가공경로·시뮬레이션까지. 실제 시연 영상, 기술 가이드북 및 도입 상담을 확인하세요.",
+      "canonical": "https://www.encycadcam.co.kr/fusion-claude-ency",
+      "image": "https://contents.sixshop.com/uploadedFiles/243939/default/image_1731475262347.png",
+      "status": "page-specific-draft-20261209"
+    },
+    "utmKeys": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term"
+    ],
+    "pilotEnabled": true,
+    "adapterUrl": "adapters/fusion-claude-ency.js",
+    "sourceBlob": "80ea128c40384ca1fddc456956ddf46d26d8b0f0",
+    "rootPlacement": "after"
+  },
+  {
+    "id": "ency-dental-technician",
+    "hosts": [
+      "www.encycadcam.co.kr",
+      "encycadcam.co.kr"
+    ],
+    "paths": [
+      "/dental-technician"
+    ],
+    "pageId": "page2769223",
+    "rootId": "ency-dental-technician-app",
+    "css": "ency-dental-technician.css",
+    "js": "ency-dental-technician.js",
+    "previousCommit": "3135d6760b258014575cc5cb6815d7086dd01095",
+    "canonical": "https://www.encycadcam.co.kr/dental-technician",
+    "previousIsolation": "Shadow DOM",
+    "utmKey": "ency-dental-technician-utm",
+    "commit": "5c4987f4b8bad920266cf49a871000097a026b64",
+    "requireActive": true,
+    "styleUrl": "https://changgyupark.github.io/ency-dental-technician/ency-dental-technician.css",
+    "adapterStatus": "phase2-verified-candidate",
+    "seo": {
+      "title": "치과기공 | ENCY CAM (엔씨캠) | CNC·MCT 가공용 CAM 솔루션",
+      "description": "ENCY KOREA는 CNC·MCT 가공을 위한 ENCY CAM, NC 시뮬레이션, 로봇 오프라인 프로그래밍 솔루션과 교육·기술지원을 제공합니다.",
+      "canonical": "https://www.encycadcam.co.kr/dental-technician",
+      "image": "https://contents.sixshop.com/uploadedFiles/243939/default/image_1731475262347.png",
+      "status": "existing-public-values-not-editorially-optimized"
+    },
+    "utmKeys": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term"
+    ],
+    "pilotEnabled": true,
+    "adapterUrl": "adapters/ency-dental-technician.js"
+  },
+  {
+    "id": "yc-smartcarbon",
+    "hosts": [
+      "www.ycgroup.co.kr",
+      "ycgroup.co.kr"
+    ],
+    "paths": [
+      "/smart-carbon"
+    ],
+    "pageId": "page2766612",
+    "rootId": "smart-carbon-sixshop-root",
+    "css": "smart-carbon.css",
+    "js": "smart-carbon.js",
+    "previousCommit": "5d9760aa4214e1400fde5ae432b077c77b640390",
+    "canonical": "https://www.ycgroup.co.kr/smart-carbon",
+    "previousIsolation": "Root CSS",
+    "utmKey": "smart-carbon-utm-v1",
+    "commit": "5d9760aa4214e1400fde5ae432b077c77b640390",
+    "requireActive": true,
+    "styleUrl": "https://changgyupark.github.io/yc-smartcarbon/smart-carbon.css",
+    "adapterStatus": "phase3-candidate-pending-regression",
+    "seo": {
+      "title": "Smart Carbon | (주)YC코퍼레이션 (와이씨코퍼레이션)",
+      "description": "Smart Carbon은 제조 설비별 전력 사용량을 계측하고 생산 실적과 함께 관리하는 공장 에너지 관리 솔루션입니다. 전력·요금·탄소 리포트와 이상 조건 알림을 확인하세요.",
+      "canonical": "https://www.ycgroup.co.kr/smart-carbon",
+      "image": "https://contents.sixshop.com/uploadedFiles/69426/default/image_1669019778808.png",
+      "status": "page-specific-draft-20261229"
+    },
+    "utmKeys": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term"
+    ],
+    "pilotEnabled": true,
+    "sourceBlob": "20cb125c4b85b6b81637807ecc7747b71ca5b100",
+    "sourceCssBlob": "17e3f83c9711ca3510fd7686bda8941df47f0139",
+    "adapterUrl": "adapters/yc-smartcarbon.js",
+    "rootPlacement": "after"
+  },
+  {
+    "id": "yc-smartsafe",
+    "hosts": [
+      "www.ycgroup.co.kr",
+      "ycgroup.co.kr"
+    ],
+    "paths": [
+      "/smart-safe"
+    ],
+    "pageId": "page2766613",
+    "rootId": "smart-safe-sixshop-root",
+    "css": "smart-safe.css",
+    "js": "smart-safe.js",
+    "previousCommit": "cf1e8208fe9629ae1c3109c4ef72cac556189910",
+    "canonical": "https://www.ycgroup.co.kr/smart-safe",
+    "previousIsolation": "Root CSS",
+    "utmKey": "smart-safe-utm-v1",
+    "commit": "cf1e8208fe9629ae1c3109c4ef72cac556189910",
+    "requireActive": true,
+    "styleUrl": "https://changgyupark.github.io/yc-smartsafe/smart-safe.css",
+    "adapterStatus": "phase3-candidate-pending-regression",
+    "seo": {
+      "title": "Smart Safe | (주)YC코퍼레이션 (와이씨코퍼레이션)",
+      "description": "Smart Safe는 제조현장의 위험 음성을 감지해 비상정지 신호를 출력하고 경보와 CCTV 영상으로 현장 확인을 지원하는 안전 관제 솔루션입니다.",
+      "canonical": "https://www.ycgroup.co.kr/smart-safe",
+      "image": "https://contents.sixshop.com/uploadedFiles/69426/default/image_1669019778808.png",
+      "status": "page-specific-draft-20261229"
+    },
+    "utmKeys": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term"
+    ],
+    "pilotEnabled": true,
+    "sourceBlob": "067e7608324a2d97e53b66a7e11c3fdf87911632",
+    "sourceCssBlob": "ebccebc0d0acd21307e9c9de2d2fe95022c5c289",
+    "adapterUrl": "adapters/yc-smartsafe.js",
+    "rootPlacement": "after"
+  },
+  {
+    "id": "yc-smartlift",
+    "hosts": [
+      "www.ycgroup.co.kr",
+      "ycgroup.co.kr"
+    ],
+    "paths": [
+      "/smart-lift"
+    ],
+    "pageId": "page2766671",
+    "rootId": "smart-lift-sixshop-root",
+    "css": "smart-lift.css",
+    "js": "smart-lift.js",
+    "previousCommit": "9fd02c46098946115f492e75c7c630cd09c5f368",
+    "canonical": "https://www.ycgroup.co.kr/smart-lift",
+    "previousIsolation": "Root CSS",
+    "utmKey": "yc-smart-lift-utm-v1",
+    "commit": "9fd02c46098946115f492e75c7c630cd09c5f368",
+    "requireActive": true,
+    "styleUrl": "https://changgyupark.github.io/yc-smartlift/smart-lift.css",
+    "adapterStatus": "phase3-candidate-pending-regression",
+    "seo": {
+      "title": "Smart Lift | (주)YC코퍼레이션 (와이씨코퍼레이션)",
+      "description": "Smart Lift는 제조현장에서 허리·어깨·하지의 작업 부담을 덜기 위한 근력보조슈트입니다. 부위별 동력형·무동력형 모델과 현장 도입 상담을 안내합니다.",
+      "canonical": "https://www.ycgroup.co.kr/smart-lift",
+      "image": "https://contents.sixshop.com/uploadedFiles/69426/default/image_1669019778808.png",
+      "status": "page-specific-draft-20261229"
+    },
+    "utmKeys": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term"
+    ],
+    "pilotEnabled": true,
+    "sourceBlob": "7fe6b0e99ffccf5d434826f67b65a675d3ed1aab",
+    "sourceCssBlob": "0407adbc6a3f4c3ca9a9982fa316311aabfee532",
+    "adapterUrl": "adapters/yc-smartlift.js",
+    "rootPlacement": "after",
+    "utmResetOnPresence": true
+  },
+  {
+    "id": "partner_program",
+    "hosts": [
+      "www.encycadcam.co.kr",
+      "encycadcam.co.kr"
+    ],
+    "paths": [
+      "/partner_program"
+    ],
+    "pageId": "page2762294",
+    "rootId": "ency-partner-app",
+    "css": "partner_program.css",
+    "js": "partner_program.js",
+    "previousCommit": "4d2fa9aa31097a833e1d25b81a94d6bafde113a0",
+    "canonical": "https://www.encycadcam.co.kr/partner_program",
+    "previousIsolation": "Root CSS",
+    "utmKey": "ency_partner_first_utm",
+    "commit": "4d2fa9aa31097a833e1d25b81a94d6bafde113a0",
+    "requireActive": true,
+    "styleUrl": "https://changgyupark.github.io/partner_program/partner_program.css",
+    "adapterStatus": "phase4-candidate-pending-regression",
+    "seo": {
+      "title": "파트너쉽 | ENCY CAM (엔씨캠) | CNC·MCT 가공용 CAM 솔루션",
+      "description": "ENCY KOREA 공식 파트너 프로그램을 통해 개인 에이전트, 사업자 리셀러 및 장비사 파트너의 협력 방식과 기술·교육·마케팅 지원, 신청 절차를 확인하세요.",
+      "canonical": "https://www.encycadcam.co.kr/partner_program",
+      "image": "https://contents.sixshop.com/uploadedFiles/243939/default/image_1731475262347.png",
+      "status": "page-specific-draft-20261229"
+    },
+    "utmKeys": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term"
+    ],
+    "pilotEnabled": true,
+    "rootPlacement": "before",
+    "adapterUrl": "adapters/partner_program.js",
+    "sourceBlob": "14b4d62c43fa0850ad1bb3251d446e4b1a489f71",
+    "sourceCssBlob": "f078404c2130c6b136195a294e27b6da0657535f",
+    "utmMode": "first-sitewide"
+  },
+  {
+    "id": "ency_equipment_partner",
+    "hosts": [
+      "www.encycadcam.co.kr",
+      "encycadcam.co.kr"
+    ],
+    "paths": [
+      "/equipment_partner"
+    ],
+    "pageId": "page2762370",
+    "rootId": "ency-equipment-partner-app",
+    "css": "partner_program.css",
+    "js": "partner_program.js",
+    "previousCommit": "6926f4a252a735426a1093af675f531dc586f16d",
+    "canonical": "https://www.encycadcam.co.kr/equipment_partner",
+    "previousIsolation": "Root CSS",
+    "utmKey": "ency_partner_first_utm",
+    "commit": "6926f4a252a735426a1093af675f531dc586f16d",
+    "requireActive": true,
+    "styleUrl": "https://changgyupark.github.io/ency_equipment_partner/partner_program.css",
+    "adapterStatus": "phase4-candidate-pending-regression",
+    "seo": {
+      "title": "장비사 파트너 | ENCY CAM (엔씨캠) | CNC·MCT 가공용 CAM 솔루션",
+      "description": "공작기계·로봇 장비사를 위한 ENCY CAM 파트너 프로그램입니다. 장비와 CAM 연계 제안, 기술 상담·데모·설치·교육 지원 및 파트너 상담 절차를 안내합니다.",
+      "canonical": "https://www.encycadcam.co.kr/equipment_partner",
+      "image": "https://contents.sixshop.com/uploadedFiles/243939/default/image_1731475262347.png",
+      "status": "page-specific-draft-20261229"
+    },
+    "utmKeys": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term"
+    ],
+    "pilotEnabled": true,
+    "rootPlacement": "before",
+    "adapterUrl": "adapters/ency_equipment_partner.js",
+    "sourceBlob": "0db9555f53e806bd30f9fcc01f48c2fdd126be74",
+    "sourceCssBlob": "c67a88f12550879fafe272907112d768437c6d8f",
+    "utmMode": "first-sitewide"
+  },
+  {
+    "id": "ency_agent_partner",
+    "hosts": [
+      "www.encycadcam.co.kr",
+      "encycadcam.co.kr"
+    ],
+    "paths": [
+      "/agent_partner"
+    ],
+    "pageId": "page2768001",
+    "rootId": "ency-agent-partner-app",
+    "css": "agent_partner.css",
+    "js": "agent_partner.js",
+    "previousCommit": "6a2c6ca993ecb80e1f5cfc57db199b383f65c3d8",
+    "canonical": "https://www.encycadcam.co.kr/agent_partner",
+    "previousIsolation": "Root CSS",
+    "utmKey": "ency_agent_partner_utm_v1",
+    "commit": "6a2c6ca993ecb80e1f5cfc57db199b383f65c3d8",
+    "requireActive": true,
+    "styleUrl": "https://changgyupark.github.io/ency_agent_partner/agent_partner.css",
+    "adapterStatus": "phase4-candidate-pending-regression",
+    "seo": {
+      "title": "개인 에이전트 | ENCY CAM (엔씨캠) | CNC·MCT 가공용 CAM 솔루션",
+      "description": "제조업 고객 네트워크를 보유한 개인을 위한 ENCY 에이전트 파트너 프로그램입니다. 참여 방법과 소개·상담 절차, 신청 방법을 확인하세요.",
+      "canonical": "https://www.encycadcam.co.kr/agent_partner",
+      "image": "https://contents.sixshop.com/uploadedFiles/243939/default/image_1731475262347.png",
+      "status": "page-specific-draft-20261229"
+    },
+    "utmKeys": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term"
+    ],
+    "pilotEnabled": true,
+    "rootPlacement": "after",
+    "adapterUrl": "adapters/ency_agent_partner.js",
+    "sourceBlob": "2ff1092ba7f1bf5b95ed3dec61798f8aa1a5ca82",
+    "sourceCssBlob": "bb28b9e9be378868e3e7a0d12278690df46f9e2e",
+    "utmMode": "latest-explicit"
+  },
+  {
+    "id": "yc-fusion",
+    "hosts": [
+      "www.ycgroup.co.kr",
+      "ycgroup.co.kr"
+    ],
+    "paths": [
+      "/fusion"
+    ],
+    "pageId": "page2767366",
+    "rootId": "yc-fusion-app",
+    "css": "yc-fusion.css",
+    "js": "yc-fusion.js",
+    "previousCommit": "6f769d97584e56d01aaf5acbaff08749a57ab892",
+    "canonical": "https://www.ycgroup.co.kr/fusion",
+    "previousIsolation": "Root CSS",
+    "utmKey": "yc_fusion_utm_v1",
+    "commit": "6f769d97584e56d01aaf5acbaff08749a57ab892",
+    "requireActive": true,
+    "styleUrl": "https://changgyupark.github.io/yc-fusion/yc-fusion.css",
+    "adapterStatus": "phase5-candidate-pending-regression",
+    "seo": {
+      "title": "Fusion | (주)YC코퍼레이션 (와이씨코퍼레이션)",
+      "description": "Autodesk Fusion의 설계·가공 워크플로우와 제조 현장 활용 사례, YC코퍼레이션의 기술지원 및 도입 상담을 확인하세요.",
+      "canonical": "https://www.ycgroup.co.kr/fusion",
+      "image": "https://contents.sixshop.com/uploadedFiles/69426/default/image_1669019778808.png",
+      "status": "page-specific-draft-20261229"
+    },
+    "utmKeys": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term"
+    ],
+    "pilotEnabled": true,
+    "utmMode": "latest-nonempty-presence",
+    "formLinkMode": "adapter",
+    "rootPlacement": "after",
+    "adapterUrl": "adapters/yc-fusion.js",
+    "sourceBlob": "b8581666133a2615c3692a855a6816a8322b9b5e",
+    "sourceCssBlob": "e2a59e795aa7bfdadb19ab8f9d95e53537bdc52f",
+    "sourceAssets": [
+      {
+        "path": "assets/fusion-part-00.txt",
+        "sha": "698c485df6827db7aee31aab12d7fbefcb84a93c",
+        "size": 350130
+      },
+      {
+        "path": "assets/fusion-part-01.txt",
+        "sha": "222dbdb08dee2bab5272bfa9bb7f1459e20399e4",
+        "size": 350000
+      },
+      {
+        "path": "assets/fusion-part-02.txt",
+        "sha": "ff00c7da3f23bc2870368d7bf03ecc70c6d11f1c",
+        "size": 350000
+      },
+      {
+        "path": "assets/fusion-part-03.txt",
+        "sha": "1c76a204df87241de8202bf805899f8b9e4427d1",
+        "size": 350000
+      },
+      {
+        "path": "assets/fusion-part-04.txt",
+        "sha": "6af521ecdd2452c2946d4f3a1c174c422d36c711",
+        "size": 350000
+      },
+      {
+        "path": "assets/fusion-part-05.txt",
+        "sha": "ae824e2c6894a296bd3ecca64c0efb8982f54fa1",
+        "size": 350000
+      },
+      {
+        "path": "assets/fusion-part-06.txt",
+        "sha": "1510a559e8be22330bcc2a2167c5d205247c8709",
+        "size": 350000
+      },
+      {
+        "path": "assets/fusion-part-07.txt",
+        "sha": "6f376cec2eeca8d4bfe01428f3741d30565fb620",
+        "size": 350000
+      },
+      {
+        "path": "assets/fusion-part-08.txt",
+        "sha": "4f593e4ee11e489de4b5c426a403a40f1ad42768",
+        "size": 350191
+      },
+      {
+        "path": "assets/fusion-part-09.txt",
+        "sha": "7d9d52fa4a0fc290bb65ceb156390b2ce08f1ca4",
+        "size": 350254
+      },
+      {
+        "path": "assets/fusion-part-10.txt",
+        "sha": "578b46c7b9ee7fcb8860b2de99da90f61126a9e2",
+        "size": 350798
+      },
+      {
+        "path": "assets/fusion-part-11.txt",
+        "sha": "9407cc96ec9870c83c5437ea9fc1d1afc4ded4f9",
+        "size": 351227
+      },
+      {
+        "path": "assets/fusion-part-12.txt",
+        "sha": "dcbf26aa128715681789440eb33b89963deb4d7c",
+        "size": 352095
+      },
+      {
+        "path": "assets/fusion-part-13.txt",
+        "sha": "5f732525ff659f8571618e03e6c4bce0b0747188",
+        "size": 39028
+      }
+    ]
+  },
+  {
+    "id": "ency-Defense-Industry",
+    "hosts": [
+      "www.encycadcam.co.kr",
+      "encycadcam.co.kr"
+    ],
+    "paths": [
+      "/defense-industry"
+    ],
+    "pageId": "page2767283",
+    "rootId": "ency-defense-sixshop-root",
+    "css": "ency-defense.css",
+    "js": "ency-defense.js",
+    "previousCommit": "e7489bb38ddc4810348a43ece3bdf3c55085851f",
+    "canonical": "https://www.encycadcam.co.kr/defense-industry",
+    "previousIsolation": "Root CSS",
+    "utmKey": "yc-site-core:ency-Defense-Industry:utm",
+    "commit": "e7489bb38ddc4810348a43ece3bdf3c55085851f",
+    "requireActive": true,
+    "styleUrl": "https://changgyupark.github.io/ency-Defense-Industry/ency-defense.css",
+    "adapterStatus": "phase5-candidate-pending-regression",
+    "seo": {
+      "title": "방산 부품 제조, 설계부터 현장까지 | ENCY CAM (엔씨캠) | CNC·MCT 가공용 CAM 솔루션",
+      "description": "방산 제조기업을 위한 ENCY CAD/CAM, NC 시뮬레이션, 로봇 오프라인 프로그래밍과 기술 상담, 데이터 관리 검토 항목을 안내합니다.",
+      "canonical": "https://www.encycadcam.co.kr/defense-industry",
+      "image": "https://contents.sixshop.com/uploadedFiles/243939/default/image_1731475262347.png",
+      "status": "page-specific-draft-20261229"
+    },
+    "utmKeys": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term"
+    ],
+    "pilotEnabled": true,
+    "formLinkMode": "adapter",
+    "rootPlacement": "after",
+    "adapterUrl": "adapters/ency-Defense-Industry.js",
+    "sourceBlob": "c4010af889a0db593e0154202b927d1e2df60dd7",
+    "sourceCssBlob": "45f579f96116716f427e5f1ddf46b94401430b67",
+    "sourceAssets": [
+      {
+        "path": "assets/defense-part-00.txt",
+        "sha": "3d7f111cd16cf84b5eb472d87e71594b5607343a",
+        "size": 600080
+      },
+      {
+        "path": "assets/defense-part-01.txt",
+        "sha": "fecbb1c13d9d79c61ed1a968274c6cde4d7657e5",
+        "size": 600000
+      },
+      {
+        "path": "assets/defense-part-02.txt",
+        "sha": "adcc96fa58bdab32ce8815de82d80727c9aad08a",
+        "size": 600000
+      },
+      {
+        "path": "assets/defense-part-03.txt",
+        "sha": "e425950650e45bb5cd3d5f1d6a71e41de5537243",
+        "size": 600000
+      },
+      {
+        "path": "assets/defense-part-04.txt",
+        "sha": "645119805d418e6f2107954bb709449506defd3e",
+        "size": 602318
+      },
+      {
+        "path": "assets/defense-part-05.txt",
+        "sha": "986078518b0649266bd2caa56adb86f8d49dbe5d",
+        "size": 600724
+      },
+      {
+        "path": "assets/defense-part-06.txt",
+        "sha": "94a0bd2178e88ab9c66e71dd2add3b2a03130179",
+        "size": 601239
+      },
+      {
+        "path": "assets/defense-part-07.txt",
+        "sha": "7d30396124c05b1a75a394f8723ae9a3dd282ad5",
+        "size": 600787
+      },
+      {
+        "path": "assets/defense-part-08.txt",
+        "sha": "d935e3a1d144dc6161e5848f04de3f7d11a57a10",
+        "size": 602706
+      },
+      {
+        "path": "assets/defense-part-09.txt",
+        "sha": "1c5ec50828a62279ed0d69a7194e14de40d6b2b4",
+        "size": 600000
+      },
+      {
+        "path": "assets/defense-part-10.txt",
+        "sha": "8a0416241249a375fdfa42eb45e90ce836467765",
+        "size": 600000
+      },
+      {
+        "path": "assets/defense-part-11.txt",
+        "sha": "2f68cab505bbae5382318991e00d8eaf06f5c436",
+        "size": 600000
+      },
+      {
+        "path": "assets/defense-part-12.txt",
+        "sha": "a63c31eed33256c313deff229954981ecdc6a5a8",
+        "size": 466347
+      }
+    ]
+  },
+  {
+    "id": "fusion-claude-ency-edu",
+    "hosts": [
+      "www.encycadcam.co.kr",
+      "encycadcam.co.kr"
+    ],
+    "paths": [
+      "/fusion-claude-ency-edu"
+    ],
+    "pageId": "page2769013",
+    "rootId": "ency-fusion-claude-edu-app",
+    "css": "fusion-claude-ency-edu.css",
+    "js": "fusion-claude-ency-edu.js",
+    "previousCommit": "1ebb4b4e2aef403ddbcde53432d1d7871a0e5288",
+    "canonical": "https://www.encycadcam.co.kr/fusion-claude-ency-edu",
+    "previousIsolation": "Root CSS",
+    "utmKey": "ency_fusion_claude_edu_utm_v1",
+    "commit": "1ebb4b4e2aef403ddbcde53432d1d7871a0e5288",
+    "requireActive": true,
+    "styleUrl": "https://changgyupark.github.io/fusion-claude-ency-edu/fusion-claude-ency-edu.css",
+    "adapterStatus": "phase5-candidate-pending-regression",
+    "seo": {
+      "title": "AI로 3D 모델을 만들고, 가공경로까지 만드는 수업 | ENCY CAM (엔씨캠) | CNC·MCT 가공용 CAM 솔루션",
+      "description": "Claude와 Autodesk Fusion, ENCY CAM을 활용한 3D 모델링·가공경로 교육 프로그램과 교원 연수, 교육기관 소프트웨어 도입 상담을 확인하세요.",
+      "canonical": "https://www.encycadcam.co.kr/fusion-claude-ency-edu",
+      "image": "https://contents.sixshop.com/uploadedFiles/243939/default/image_1731475262347.png",
+      "status": "page-specific-draft-20261229"
+    },
+    "utmKeys": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term"
+    ],
+    "pilotEnabled": true,
+    "utmMode": "latest-nonempty-presence",
+    "formLinkMode": "adapter",
+    "rootPlacement": "after",
+    "adapterUrl": "adapters/fusion-claude-ency-edu.js",
+    "sourceBlob": "daab3a96aea6cacb072571eca2d0530a63e5320c",
+    "sourceCssBlob": "1984df7e81f6a85ab5186d925aa63de0d58b9c3c"
+  },
+  {
+    "id": "yc-smartfactory",
+    "hosts": [
+      "www.ycgroup.co.kr",
+      "ycgroup.co.kr"
+    ],
+    "paths": [
+      "/smart-factory"
+    ],
+    "pageId": "page2762695",
+    "rootId": "yc-smartfactory-app",
+    "css": "smart-factory.css",
+    "js": "smart-factory.js",
+    "previousCommit": "f4d1af020f7e7383993ba25f4d5e8a31375ec077",
+    "canonical": "https://www.ycgroup.co.kr/smart-factory",
+    "previousIsolation": "Root CSS",
+    "utmKey": "yc-site-core:yc-smartfactory:utm",
+    "commit": "f4d1af020f7e7383993ba25f4d5e8a31375ec077",
+    "requireActive": true,
+    "styleUrl": "https://changgyupark.github.io/yc-smartfactory/smart-factory.css",
+    "adapterStatus": "phase6-candidate-pending-regression",
+    "seo": {
+      "title": "스마트공장 | (주)YC코퍼레이션 (와이씨코퍼레이션)",
+      "description": "YC코퍼레이션의 현장 맞춤형 스마트공장 솔루션, 제조업 공장 진단, 생산·에너지·안전 관리와 구축 지원을 확인하세요.",
+      "canonical": "https://www.ycgroup.co.kr/smart-factory",
+      "image": "https://contents.sixshop.com/uploadedFiles/69426/default/image_1669019778808.png",
+      "status": "page-specific-draft-20261229"
+    },
+    "utmKeys": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term"
+    ],
+    "pilotEnabled": true,
+    "rootPlacement": "before",
+    "adapterUrl": "adapters/yc-smartfactory.js",
+    "sourceBlob": "f0f9cd1dcc5bf9b488a30ed28fe072db33ec3d01",
+    "sourceCssBlob": "72beb8921641cc8210b5e964a5906185ff0e9e54",
+    "formLinkMode": "adapter"
+  },
+  {
+    "id": "smart-factory-gyeongnam",
+    "hosts": [
+      "www.ycgroup.co.kr",
+      "ycgroup.co.kr"
+    ],
+    "paths": [
+      "/smart-factory-gyeongnam"
+    ],
+    "pageId": "page2763115",
+    "rootId": "yc-smartfactory-gyeongnam-app",
+    "css": "smart-factory-gyeongnam.css",
+    "js": "smart-factory-gyeongnam.js",
+    "previousCommit": "1461be1840dbe6caa8d79a5fd7b70005cf4a7eb1",
+    "canonical": "https://www.ycgroup.co.kr/smart-factory-gyeongnam",
+    "previousIsolation": "Root CSS",
+    "utmKey": "yc-site-core:smart-factory-gyeongnam:utm",
+    "commit": "1461be1840dbe6caa8d79a5fd7b70005cf4a7eb1",
+    "requireActive": true,
+    "styleUrl": "https://changgyupark.github.io/smart-factory-gyeongnam/smart-factory-gyeongnam.css",
+    "adapterStatus": "phase6-candidate-pending-regression",
+    "seo": {
+      "title": "2026 경남 스마트공장 기초구축 지원사업 추가모집 | YC코퍼레이션",
+      "description": "경남 13개 시·군 제조기업 33개사 추가모집. 최대 7,200만원 지원, 기업 현금 부담 3,840만원. 공식 마감 10월 19일 12시, YC 상담 및 신청 접수는 10월 14일까지입니다.",
+      "canonical": "https://www.ycgroup.co.kr/smart-factory-gyeongnam",
+      "image": "https://contents.sixshop.com/uploadedFiles/69426/default/image_1669019778808.png",
+      "status": "legacy-dated-program-metadata-preserved",
+      "keywords": "경남 스마트공장, 경남 스마트공장 기초구축, 경남테크노파크 스마트공장, 스마트공장 추가모집, 스마트공장 공급기업, MES 구축, ERP 구축"
+    },
+    "utmKeys": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term"
+    ],
+    "pilotEnabled": true,
+    "rootPlacement": "before",
+    "adapterUrl": "adapters/smart-factory-gyeongnam.js",
+    "sourceBlob": "5570809b28e09129bb073fbd80fab18350ec55bd",
+    "sourceCssBlob": "818d053e57e672e453365e0d90c373a297d20643",
+    "formLinkMode": "adapter"
+  },
+  {
+    "id": "smart-factory-jeonnam",
+    "hosts": [
+      "www.ycgroup.co.kr",
+      "ycgroup.co.kr"
+    ],
+    "paths": [
+      "/smart-factory-jeonnam"
+    ],
+    "pageId": "page2763651",
+    "rootId": "yc-smartfactory-jeonnam-app",
+    "css": "smart-factory-jeonnam.css",
+    "js": "smart-factory-jeonnam.js",
+    "previousCommit": "af73b1ebc0827e3a81cc4f21eaebe84e36c76204",
+    "canonical": "https://www.ycgroup.co.kr/smart-factory-jeonnam",
+    "previousIsolation": "Root CSS",
+    "utmKey": "yc-site-core:smart-factory-jeonnam:utm",
+    "commit": "af73b1ebc0827e3a81cc4f21eaebe84e36c76204",
+    "requireActive": true,
+    "styleUrl": "https://changgyupark.github.io/smart-factory-jeonnam/smart-factory-jeonnam.css",
+    "adapterStatus": "phase6-candidate-pending-regression",
+    "seo": {
+      "title": "2026 전남 식품·바이오 스마트공장 구축지원사업 2차 | YC코퍼레이션",
+      "description": "전남 식품·바이오 스마트공장 2차 모집. 5개 시·군 10개사, 지원금 최대 6,000만원, 기업 현금 부담 2,000만원. YC 상담은 10월 26일까지.",
+      "canonical": "https://www.ycgroup.co.kr/smart-factory-jeonnam",
+      "image": "https://contents.sixshop.com/uploadedFiles/69426/default/image_1669019778808.png",
+      "status": "legacy-dated-program-metadata-preserved",
+      "keywords": "전남 스마트공장, 식품 바이오 스마트공장, 스마트 HACCP, 스마트 GMP, 전남 스마트공장 2차, 스마트공장 구축지원사업"
+    },
+    "utmKeys": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term"
+    ],
+    "pilotEnabled": true,
+    "rootPlacement": "before",
+    "adapterUrl": "adapters/smart-factory-jeonnam.js",
+    "sourceBlob": "4692b17fed11e27f9be0c08e4443794c2bd9e634",
+    "sourceCssBlob": "e7b7ff9c513200e9fc9489e1282b9f1731183eed",
+    "formLinkMode": "adapter"
+  },
+  {
+    "id": "yc-smartfactory-2027",
+    "hosts": [
+      "www.ycgroup.co.kr",
+      "ycgroup.co.kr"
+    ],
+    "paths": [
+      "/smart-factory-2027"
+    ],
+    "pageId": "page2768265",
+    "rootId": "yc-smartfactory-2027-app",
+    "css": "smart-factory-2027.css",
+    "js": "smart-factory-2027.js",
+    "previousCommit": "7fb02ac91a1b025bb03ff691c397e211d237cded",
+    "canonical": "https://www.ycgroup.co.kr/smart-factory-2027",
+    "previousIsolation": "Root CSS",
+    "utmKey": "yc-smartfactory-2027:utm:v1",
+    "commit": "7fb02ac91a1b025bb03ff691c397e211d237cded",
+    "requireActive": true,
+    "styleUrl": "https://changgyupark.github.io/yc-smartfactory-2027/smart-factory-2027.css",
+    "adapterStatus": "phase6-candidate-pending-regression",
+    "seo": {
+      "title": "2027 스마트공장 지원사업 | YC코퍼레이션",
+      "description": "2027 스마트공장 지원사업 유형, 지역별 지원비율과 기업부담금, 제조 현장 진단 및 맞춤형 솔루션 상담을 안내합니다.",
+      "canonical": "https://www.ycgroup.co.kr/smart-factory-2027",
+      "image": "https://contents.sixshop.com/uploadedFiles/69426/default/image_1669019778808.png",
+      "status": "page-specific-draft-20261229"
+    },
+    "utmKeys": [
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term"
+    ],
+    "pilotEnabled": true,
+    "rootPlacement": "before",
+    "adapterUrl": "adapters/yc-smartfactory-2027.js",
+    "sourceBlob": "f19e4a24f64ddb8b81141feb797c4e3c0a8e0414",
+    "sourceCssBlob": "6bb0b46c15556f41c3c6842208e24b46616874af",
+    "formLinkMode": "adapter",
+    "utmMode": "latest-nonempty-value"
+  }
+]

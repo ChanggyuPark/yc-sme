@@ -66,6 +66,11 @@
       if(Object.keys(fresh).length){saved=fresh;try{win.sessionStorage.setItem(key,JSON.stringify(saved));}catch{}}
       return Object.fromEntries(keys.filter(k=>Object.hasOwn(saved,k)).map(k=>[k,saved[k]]));
     }
+    if(route.utmMode==='latest-nonempty-value'){
+      for(const k of keys){const v=incoming.get(k);if(v)fresh[k]=v;}
+      if(Object.keys(fresh).length){saved=fresh;try{win.sessionStorage.setItem(key,JSON.stringify(saved));}catch{}}
+      return Object.fromEntries(keys.filter(k=>typeof saved[k]==='string'&&saved[k]).map(k=>[k,saved[k]]));
+    }
     if(route.utmMode==='latest-nonempty-presence'){
       for(const k of keys){const v=incoming.get(k);if(v)fresh[k]=v;}
       if(keys.some(k=>incoming.has(k))){saved=fresh;try{win.sessionStorage.setItem(key,JSON.stringify(saved));}catch{}}
@@ -108,6 +113,7 @@
     }
     if(s.title)apply('title','title',{},s.title);
     if(s.description)apply('meta[name="description"]','meta',{name:'description',content:s.description});
+    if(s.keywords)apply('meta[name="keywords"]','meta',{name:'keywords',content:s.keywords});
     const canonical=s.canonical||route.canonical;
     if(canonical){apply('link[rel="canonical"]','link',{rel:'canonical',href:canonical});apply('meta[property="og:url"]','meta',{property:'og:url',content:canonical});}
     if(s.title)apply('meta[property="og:title"]','meta',{property:'og:title',content:s.title});
