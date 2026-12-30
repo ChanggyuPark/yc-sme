@@ -1,0 +1,353 @@
+
+ 
+  
+  
+ /* ========== 메인페이지 ========== */
+  
+/* 공통 버튼 기본 스타일 */
+#sectionWrapper16832275 button,
+#sectionWrapper16838118 button {
+  background-color: transparent;    /* 배경: 투명 */
+  color: #ffffff;                   /* 글씨: 흰색 */
+  border: 1px solid #ffffff;        /* 테두리: 흰색 */
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.4s ease, color 0.4s ease, border 0.4s ease;
+}
+
+/* 마우스 오버 시 */
+#sectionWrapper16832275 button:hover,
+#sectionWrapper16838118 button:hover {
+  background: linear-gradient(to right, #00c99b, #2d54d5); /* 그라데이션 */
+  color: #ffffff;                /* 글씨 유지 */
+  border: 1px solid #ffffff;    /* 테두리 유지 */
+}
+
+  
+   /* ========== 프로모션 내부 (기존) ========== */
+  
+    /* 프로모션 페이지_섹션 안 버튼 기본 스타일 */
+  #sectionWrapper16960492 button {
+    background-color: #ffffff;   /* 흰색 배경 */
+    color: #fff;              /* 글씨 */
+    border: 1px solid #fff;      /* 연한 테두리 */
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.4s ease, color 0.4s ease;
+  }
+
+  /* 프로모션 페이지_마우스 오버 시 그라데이션 효과 */
+  #sectionWrapper16960492 button:hover {
+    background: linear-gradient(to right, #00c99b, #2d54d5);
+    color: #fff; /* 글씨색 유지 */
+  }
+  
+ 
+  
+  /* ========== 프로모션 내부 (카카오) ========== */
+  
+    /* 프로모션 페이지_섹션 안 버튼 기본 스타일 */
+  #sectionWrapper16842146 button {
+    background-color: #ffffff;   /* 흰색 배경 */
+    color: #fff;              /* 글씨 */
+    border: 1px solid #fff;      /* 연한 테두리 */
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.4s ease, color 0.4s ease;
+  }
+
+  /* 프로모션 페이지_마우스 오버 시 그라데이션 효과 */
+  #sectionWrapper16842146 button:hover {
+    background: linear-gradient(to right, #00c99b, #2d54d5);
+    color: #fff; /* 글씨색 유지 */
+  }
+  
+
+    /* ========== 프로모션 내부 (메타) ========== */
+  
+    /* 프로모션 페이지_섹션 안 버튼 기본 스타일 */
+  #sectionWrapper16892440 button {
+    background-color: #ffffff;   /* 흰색 배경 */
+    color: #fff;              /* 글씨 */
+    border: 1px solid #fff;      /* 연한 테두리 */
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.4s ease, color 0.4s ease;
+  }
+
+  /* 프로모션 페이지_마우스 오버 시 그라데이션 효과 */
+  #sectionWrapper16892440 button:hover {
+    background: linear-gradient(to right, #00c99b, #2d54d5);
+    color: #fff; /* 글씨색 유지 */
+  }
+  
+  
+  
+ /* ========== 마스터캠 ========== */
+  
+  
+/* 마캠윈백_기본 버튼 스타일 */
+#itemElement48969662 {
+  background-color: #ffffff;
+  border: 2px solid #cccccc;
+  color: #000000;
+  padding: 12px 24px;
+  text-align: center;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* 마캠윈백_마우스 오버 시 효과 */
+#itemElement48969662:hover {
+  background: linear-gradient(to right, #00c99b, #2d54d5);
+  color: #ffffff;
+  cursor: pointer;
+  border-color: transparent; /* 옵션: 테두리 감춤 */
+}
+ 
+
+/* 마캠윈백_기본 버튼 스타일 (2) */
+#itemElement48970938 {
+  background: linear-gradient(to right, #00c99b, #2d54d5);
+  color: #ffffff;
+  padding: 12px 24px;
+  text-align: center;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: opacity 0.3s ease;
+}
+
+/* 마캠윈백_마우스 오버 시 효과 (2) */
+#itemElement48970938:hover {
+  opacity: 0.9;
+  cursor: pointer;
+}
+
+
+/* ========== 메인페이지 최상단 ========== */
+  
+
+/* 메인페이지 버튼 기본 스타일 */
+#itemElement48978576 {
+  position: relative;
+  display: inline-block;
+  padding: 14px 32px;
+  background: transparent;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 16px;
+  border-radius: 40px;
+  text-align: center;
+  cursor: pointer;
+  z-index: 1;
+  border: none;
+  transition: all 0.93s ease;
+  overflow: hidden;
+}
+
+/* 그라데이션 외곽선 + 그림자 */
+#itemElement48978576::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to right, #00c99b, #2d54d5);
+  border-radius: 40px;
+  z-index: -2;
+  box-shadow: 0 0 12px rgba(45, 84, 213, 0.4);
+}
+
+/* 내부 배경을 "가리는" 가상 요소 */
+#itemElement48978576::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  background: #21232f; /* 이게 없거나 transparent면 배경이 다 보여버림 */
+  border-radius: 38px;
+  z-index: -1;
+  transition: background 0.93s ease;
+}
+
+/* 마우스 오버 시, 내부 배경만 그라데이션으로 채움 */
+#itemElement48978576:hover::after {
+  background: linear-gradient(to right, #00c99b, #2d54d5);
+}
+  
+
+/* ========== 프로모션(기존) 도입 문의 버튼 ========== */
+  
+
+/* 메인페이지 버튼 기본 스타일 */
+#itemElement49188823 {
+  position: relative;
+  display: inline-block;
+  padding: 14px 32px;
+  background: transparent;
+  color: #fff;
+  font-weight: bold;
+  font-size: 16px;
+  border-radius: 40px;
+  text-align: center;
+  cursor: pointer;
+  z-index: 1;
+  border: none;
+  transition: all 0.93s ease;
+  overflow: hidden;
+}
+
+/* 그라데이션 외곽선 + 그림자 */
+#itemElement49188823::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to right, #00c99b, #2d54d5);
+  border-radius: 40px;
+  z-index: -2;
+}
+
+/* 내부 배경을 "가리는" 가상 요소 */
+#itemElement49188823::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  background: #2d54d5; /* 이게 없거나 transparent면 배경이 다 보여버림 */
+  border-radius: 38px;
+  z-index: -1;
+  transition: background 0.93s ease;
+}
+
+/* 마우스 오버 시, 내부 배경만 그라데이션으로 채움 */
+#itemElement49188823:hover::after {
+  background: linear-gradient(to right, #00c99b, #2d54d5);
+}  
+  
+  
+/* ========== 프로모션(카카오) 도입 문의 버튼 ========== */
+  
+
+/* 메인페이지 버튼 기본 스타일 */
+#itemElement48996107 {
+  position: relative;
+  display: inline-block;
+  padding: 14px 32px;
+  background: transparent;
+  color: #fff;
+  font-weight: bold;
+  font-size: 16px;
+  border-radius: 40px;
+  text-align: center;
+  cursor: pointer;
+  z-index: 1;
+  border: none;
+  transition: all 0.93s ease;
+  overflow: hidden;
+}
+
+/* 그라데이션 외곽선 + 그림자 */
+#itemElement48996107::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to right, #00c99b, #2d54d5);
+  border-radius: 40px;
+  z-index: -2;
+}
+
+/* 내부 배경을 "가리는" 가상 요소 */
+#itemElement48996107::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  background: #2d54d5; /* 이게 없거나 transparent면 배경이 다 보여버림 */
+  border-radius: 38px;
+  z-index: -1;
+  transition: background 0.93s ease;
+}
+
+/* 마우스 오버 시, 내부 배경만 그라데이션으로 채움 */
+#itemElement48996107:hover::after {
+  background: linear-gradient(to right, #00c99b, #2d54d5);
+}
+
+
+/* ========== 프로모션(메타) 도입 문의 버튼 ========== */
+  
+
+/* 메인페이지 버튼 기본 스타일 */
+#itemElement48997703 {
+  position: relative;
+  display: inline-block;
+  padding: 14px 32px;
+  background: transparent;
+  color: #fff;
+  font-weight: bold;
+  font-size: 16px;
+  border-radius: 40px;
+  text-align: center;
+  cursor: pointer;
+  z-index: 1;
+  border: none;
+  transition: all 0.93s ease;
+  overflow: hidden;
+}
+
+/* 그라데이션 외곽선 + 그림자 */
+#itemElement48997703::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to right, #00c99b, #2d54d5);
+  border-radius: 40px;
+  z-index: -2;
+}
+
+/* 내부 배경을 "가리는" 가상 요소 */
+#itemElement48997703::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  background: #2d54d5; /* 이게 없거나 transparent면 배경이 다 보여버림 */
+  border-radius: 38px;
+  z-index: -1;
+  transition: background 0.93s ease;
+}
+
+/* 마우스 오버 시, 내부 배경만 그라데이션으로 채움 */
+#itemElement48997703:hover::after {
+  background: linear-gradient(to right, #00c99b, #2d54d5);
+}
+
+

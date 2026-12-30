@@ -1,0 +1,23 @@
+
+/* Sixshop 블로그 섹션 기본 여백 제거 */
+#sectionWrapper17364088,
+#section17364088,
+#item50322242,
+#itemElement50322242,
+#section17364088 .item-wrapper,
+#section17364088 .item-element {
+  width: 100% !important;
+  max-width: none !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 브라우저 전체 너비로 확장 */
+#encyConfAlertForm {
+  width: 100vw !important;
+  max-width: none !important;
+
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+}
