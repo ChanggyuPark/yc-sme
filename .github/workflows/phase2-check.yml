@@ -25,3 +25,5 @@ jobs:
         run: node --test site-core/tests/ency-head-rollout.test.cjs
       - name: Verify Phase 5 HEAD dry run and rollback
         run: python3 site-core/tests/phase5-head-test.py
+      - name: Verify Phase 6 YC HEAD dry run and rollback
+        run: python3 site-core/tests/phase6-head-test.py

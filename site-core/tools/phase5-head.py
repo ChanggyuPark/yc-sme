@@ -53,10 +53,9 @@ class Scanner(HTMLParser):
 def assetpath(item):
  kind,start,end,a=item
  return gh_path(a.get('src' if kind=='js' else 'href'))
-def migrate(s,brand):
- if brand not in CONFIGS: raise ValueError('Unsupported brand')
- host,previous,expected_new=CONFIGS[brand]
- target='manifest.phase5.json'
+def migrate(s,brand,configs=CONFIGS,target='manifest.phase5.json'):
+ if brand not in configs: raise ValueError('Unsupported brand')
+ host,previous,expected_new=configs[brand]
  if not s.strip() or re.search(r'<(?:html|head|body)(?:\s|>)',s,re.I):raise ValueError('Design-page HEAD field only')
  prior=json.loads((RUNTIME/previous).read_text())
  candidate=json.loads((RUNTIME/target).read_text())
@@ -113,9 +112,9 @@ def migrate(s,brand):
  return out,records,changes
 
 
-def main():
- parser=argparse.ArgumentParser(description='Prepare phase5 HEAD dry-run candidate and exact private rollback copy')
- parser.add_argument('brand',choices=CONFIGS)
+def main(configs=CONFIGS,target='manifest.phase5.json'):
+ parser=argparse.ArgumentParser(description='Prepare HEAD dry-run candidate and exact private rollback copy')
+ parser.add_argument('brand',choices=configs)
  parser.add_argument('input',type=Path)
  parser.add_argument('output',type=Path)
  parser.add_argument('backup',type=Path)
@@ -123,10 +122,10 @@ def main():
  paths=[args.input.resolve(),args.output.resolve(),args.backup.resolve()]
  require(len(set(paths))==3 and not args.output.exists() and not args.backup.exists(),'Use distinct fresh paths')
  original=args.input.read_bytes()
- head,routes,changes=migrate(original.decode('utf-8'),args.brand)
+ head,routes,changes=migrate(original.decode('utf-8'),args.brand,configs,target)
  candidate=head.encode('utf-8')
  with args.backup.open('xb') as f:f.write(original)
  with args.output.open('xb') as f:f.write(candidate)
  require(args.backup.read_bytes()==original and args.output.read_bytes()==candidate,'Write verification failed')
- print(json.dumps({'brand':args.brand,'source_manifest':CONFIGS[args.brand][1],'target_manifest':'manifest.phase5.json','routes':routes,'removed_js':len(routes),'removed_css':len(routes),'before_sha256':digest(original),'after_sha256':digest(candidate),'other_bytes_unchanged':True},ensure_ascii=False,indent=2))
+ print(json.dumps({'brand':args.brand,'source_manifest':configs[args.brand][1],'target_manifest':target,'routes':routes,'removed_js':len(routes),'removed_css':len(routes),'before_sha256':digest(original),'after_sha256':digest(candidate),'other_bytes_unchanged':True},ensure_ascii=False,indent=2))
 if __name__=='__main__':main()
