@@ -1,0 +1,185 @@
+/* ========== 프로모션(기존) 제목 및 공유하기 가리기 ========== */  
+
+
+#section16960495 .blogPost.title.designSettingElement.text-title {
+  display: none !important;
+}
+#section16960495 .snsShareButton {
+  display: none !important;
+}
+#section16960495 .blogPostBottomInfo {
+  display: none !important;
+}  
+  
+  
+/* ========== 프로모션(카카오) 제목 및 공유하기 가리기 ========== */  
+
+
+#section16892084 .blogPost.title.designSettingElement.text-title {
+  display: none !important;
+}
+#section16892084 .snsShareButton {
+  display: none !important;
+}
+#section16892084 .blogPostBottomInfo {
+  display: none !important;
+}
+
+  
+/* ========== 프로모션(메타) 제목 및 공유하기 가리기 ========== */  
+
+
+#section16892443 .blogPost.title.designSettingElement.text-title {
+  display: none !important;
+}
+#section16892443 .snsShareButton {
+  display: none !important;
+}
+#section16892443 .blogPostBottomInfo {
+  display: none !important;
+}
+  
+/* ========== 마캠윈백 제목 및 공유하기 가리기 ========== */  
+
+
+#section16883507 .blogPost.title.designSettingElement.text-title {
+  display: none !important;
+}
+#section16883507 .snsShareButton {
+  display: none !important;
+}
+#section16883507 .blogPostBottomInfo {
+  display: none !important;
+}
+  
+/* ========== 교육페이지 제목 및 공유하기 가리기 ========== */  
+
+
+#section16929181 .blogPost.title.designSettingElement.text-title {
+  display: none !important;
+}
+#section16929181 .snsShareButton {
+  display: none !important;
+}
+#section16929181 .blogPostBottomInfo {
+  display: none !important;
+}
+    
+  
+  
+/* ========== Cross Pormotion 제목 및 공유하기 가리기 ========== */  
+
+
+#section17213056 .blogPost.title.designSettingElement.text-title {
+  display: none !important;
+}
+#section17213056 .snsShareButton {
+  display: none !important;
+}
+#section17213056 .blogPostBottomInfo {
+  display: none !important;
+}
+  
+/* sectionWrapper17213056 섹션에서만 배경을 검정으로 */
+#sectionWrapper17213056 .section-background.background-color{
+  background-color: #000 !important;
+  opacity: 1 !important; /* 인라인 opacity:0 덮기 */
+}
+
+
+  /* ========== 교육페이지 제목 및 공유하기 가리기 ========== */  
+
+
+#section17255749 .blogPost.title.designSettingElement.text-title {
+  display: none !important;
+}
+#section17255749 .snsShareButton {
+  display: none !important;
+}
+#section17255749 .blogPostBottomInfo {
+  display: none !important;
+}
+  
+#section17255749 iframe {
+  width: 100%;
+  border: none;
+  display: block;
+  overflow: hidden;
+}
+  
+#section17255749 #blogWrapper50012856,
+#section17255749 .blogWrapper.c-1 {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+#section17255749 iframe {
+  width: 100% !important;
+  display: block !important;
+  overflow: hidden;
+}  
+
+  
+    /* ========== 메인페이지 제목 및 공유하기 가리기 ========== */  
+
+
+#section17254829 .blogPost.title.designSettingElement.text-title {
+  display: none !important;
+}
+#section17254829 .snsShareButton {
+  display: none !important;
+}
+#section17254829 .blogPostBottomInfo {
+  display: none !important;
+}
+  
+/* 문제 섹션 자체 */
+#section17254829 {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* 섹션 내부 Sixshop 래퍼들 */
+#section17254829 .inner,
+#section17254829 .section_wrap,
+#section17254829 .container,
+#section17254829 .inside {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* 지금 스샷에 잡힌 실제 제한 요소 */
+#section17254829 #blogWrapper50009808,
+#section17254829 .blogWrapper.c-1,
+#section17254829 .blogPage,
+#section17254829 .blogPostWrapper,
+#section17254829 .blogPostContentWrapper,
+#section17254829 .blogPost.content {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* iframe 자체 */
+#section17254829 iframe {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+  

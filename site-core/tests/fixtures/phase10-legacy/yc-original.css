@@ -1,0 +1,79 @@
+/* ========== 메인페이지 제목 및 공유하기 가리기 ========== */  
+
+
+#section17287419 .blogPost.title.designSettingElement.text-title {
+  display: none !important;
+}
+#section17287419 .snsShareButton {
+  display: none !important;
+}
+#section17287419 .blogPostBottomInfo {
+  display: none !important;
+}
+  
+/* 문제 섹션 자체 */
+#section17287419 {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* 섹션 내부 Sixshop 래퍼들 */
+#section17287419 .inner,
+#section17287419 .section_wrap,
+#section17287419 .container,
+#section17287419 .inside {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* 지금 스샷에 잡힌 실제 제한 요소 */
+#section17287419 #blogWrapper50009808,
+#section17287419 .blogWrapper.c-1,
+#section17287419 .blogPage,
+#section17287419 .blogPostWrapper,
+#section17287419 .blogPostContentWrapper,
+#section17287419 .blogPost.content {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* iframe 자체 */
+#section17287419 iframe {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+  
+  #section17287419 {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+  }
+  #section17287419 * {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  #section17287419 iframe {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }

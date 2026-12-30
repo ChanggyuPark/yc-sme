@@ -1,0 +1,30 @@
+name: Site Core Phase 10 legacy HEAD regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [test/site-core-phase2]
+    paths:
+      - 'site-core/runtime/legacy/**'
+      - 'site-core/tests/fixtures/phase10-legacy/**'
+      - 'site-core/tests/phase10-legacy-head-regression.cjs'
+      - '.github/workflows/site-core-phase10-legacy-head.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node site-core/tests/phase10-legacy-head-regression.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase10-legacy-head-results
+          path: phase10-results
+          if-no-files-found: ignore
