@@ -1,0 +1,44 @@
+name: Site Core Phase 9 YC Main and ENCY Archive regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [test/site-core-phase2]
+    paths:
+      - 'site-core/runtime/manifest.phase9.json'
+      - 'site-core/runtime/core.js'
+      - 'site-core/runtime/bootstrap.js'
+      - 'site-core/runtime/adapters/yc-mainpage.js'
+      - 'site-core/runtime/adapters/ency-archive.js'
+      - 'site-core/tests/phase9-*.cjs'
+      - '.github/workflows/site-core-phase9-yc-ency.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ChanggyuPark/yc-mainpage
+          ref: 1f87e0d04e572b3d2618ca4a0d3d3cceffb05eb5
+          path: legacy/yc-mainpage
+      - uses: actions/checkout@v4
+        with:
+          repository: ChanggyuPark/ency-archive
+          ref: 8fdbaa8a683b27a256994a571fc6a4f6cbbdf052
+          path: legacy/ency-archive
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test site-core/tests/phase9-main-archive-unit.cjs
+      - run: npm install --no-save playwright pngjs
+      - run: npx playwright install --with-deps chromium
+      - run: node site-core/tests/phase9-main-archive-regression.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase9-yc-main-ency-archive-results
+          path: phase9-results
+          if-no-files-found: ignore
