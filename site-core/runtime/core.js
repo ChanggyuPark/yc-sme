@@ -61,6 +61,12 @@
       }catch{}
       return Object.fromEntries(keys.map(k=>[k,String(saved[k]||'')]));
     }
+    // ENCY education preserves earlier fields when the next URL supplies only some keys.
+    if(route.utmMode==='merge-explicit'){
+      for(const k of keys)if(incoming.has(k))fresh[k]=incoming.get(k);
+      if(Object.keys(fresh).length){saved={...saved,...fresh};try{win.sessionStorage.setItem(key,JSON.stringify(saved));}catch{}}
+      return Object.fromEntries(keys.filter(k=>Object.hasOwn(saved,k)).map(k=>[k,saved[k]]));
+    }
     if(route.utmMode==='latest-explicit'){
       for(const k of keys)if(incoming.has(k))fresh[k]=incoming.get(k);
       if(Object.keys(fresh).length){saved=fresh;try{win.sessionStorage.setItem(key,JSON.stringify(saved));}catch{}}
@@ -194,5 +200,6 @@
   }
   global.YCSiteCore={install,resolve,captureUtm,formUrl};
 })(window);
+
 
 

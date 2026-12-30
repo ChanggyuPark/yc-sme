@@ -1,0 +1,44 @@
+name: Site Core Phase 8 Education Calendar regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [test/site-core-phase2]
+    paths:
+      - 'site-core/runtime/manifest.phase8.json'
+      - 'site-core/runtime/core.js'
+      - 'site-core/runtime/bootstrap.js'
+      - 'site-core/runtime/adapters/yc-event.js'
+      - 'site-core/runtime/adapters/ency_edu_renewal_v2.js'
+      - 'site-core/tests/phase8-*.cjs'
+      - '.github/workflows/site-core-phase8-calendars.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ChanggyuPark/yc-event
+          ref: 375d835edcd24d1bb3a7b4ee91533f01816e413e
+          path: legacy/yc-event
+      - uses: actions/checkout@v4
+        with:
+          repository: ChanggyuPark/ency_edu_renewal_v2
+          ref: f74190428f409cac29efb86294f0fc5c0b247aac
+          path: legacy/ency_edu_renewal_v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test site-core/tests/phase8-calendar-unit.cjs
+      - run: npm install --no-save playwright pngjs
+      - run: npx playwright install --with-deps chromium
+      - run: node site-core/tests/phase8-calendar-regression.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase8-education-calendar-regression-results
+          path: phase8-results
+          if-no-files-found: ignore
