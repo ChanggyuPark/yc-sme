@@ -71,12 +71,26 @@
   function sameGeometry(a,b){return a.length===b.length&&a.every((r,i)=>r.every((n,j)=>Math.abs(n-b[i][j])<0.6))}
   function promote(w,p){
     if(!p||p.tagName!=='P'||norm(p.textContent)!=='CAM & Robot Solution'||!p.isConnected||p.closest('a,button,[contenteditable="true"]')||p.querySelector('a,button,input,select,textarea'))return null;
-    const before=geometry(p);
-    if(!before[0][2]||!before[0][3])return null;
-    const style=w.getComputedStyle(p),values=props.map(k=>[k,style.getPropertyValue(k)]);
-    const h=w.document.createElement('h1');
+    const item=p.parentElement;
+    if(item?.id!=='itemElement50009782')return null;
+    // A tag change also shifts p:nth-of-type() selectors for later paragraphs.
+    // Snapshot the entire native title item, including its siblings/descendants.
+    const before=geometry(item),bounds=p.getBoundingClientRect();
+    if(!bounds.width||!bounds.height)return null;
+    const elements=[item,...item.querySelectorAll('*')];
+    const computed=elements.map(e=>{const style=w.getComputedStyle(e);return [e,props.map(k=>[k,style.getPropertyValue(k)])]});
+    const h=w.document.createElement('h1'),changes=[];
     for(const a of Array.from(p.attributes))h.setAttribute(a.name,a.value);
     const restore=()=>{
+      // Restore only declarations we own; retain later edits to native content.
+      for(const change of changes.reverse()){
+        const {node,key,prior,priority,applied,hadStyle}=change;
+        if(node.style.getPropertyValue(key)===applied&&node.style.getPropertyPriority(key)==='important'){
+          if(prior)node.style.setProperty(key,prior,priority);else node.style.removeProperty(key);
+          if(!hadStyle&&!node.style.length)node.removeAttribute('style');
+        }
+      }
+      changes.length=0;
       if(!h.isConnected&&!p.isConnected)return;
       while(h.firstChild)p.append(h.firstChild);
       if(h.isConnected)h.replaceWith(p);
@@ -84,10 +98,21 @@
     try{
       while(p.firstChild)h.append(p.firstChild);
       p.replaceWith(h);
-      const after=w.getComputedStyle(h);
-      const differences=values.filter(([k,v])=>after.getPropertyValue(k)!==v);
-      for(const [k,v] of differences)h.style.setProperty(k,v,'important');
-      if(!sameGeometry(before,geometry(h))){restore();return null;}
+      // Work in DOM order so fixing inherited styles at the parent avoids
+      // unnecessary overrides on its descendants.
+      for(const [original,values] of computed){
+        const node=original===p?h:original;
+        const after=w.getComputedStyle(node);
+        const differences=values.filter(([key,value])=>after.getPropertyValue(key)!==value);
+        for(const [key,value] of differences){
+          if(node!==h){
+            const change={node,key,prior:node.style.getPropertyValue(key),priority:node.style.getPropertyPriority(key),hadStyle:node.hasAttribute('style')};
+            node.style.setProperty(key,value,'important');
+            change.applied=node.style.getPropertyValue(key);changes.push(change);
+          }else node.style.setProperty(key,value,'important');
+        }
+      }
+      if(!sameGeometry(before,geometry(item))){restore();return null;}
       return {element:h,restore};
     }catch(e){restore();return null;}
   }
