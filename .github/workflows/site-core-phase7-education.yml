@@ -1,0 +1,45 @@
+name: Site Core Phase 7 Institution Education regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [test/site-core-phase2]
+    paths:
+      - 'site-core/runtime/manifest.phase7.json'
+      - 'site-core/runtime/core.js'
+      - 'site-core/runtime/bootstrap.js'
+      - 'site-core/runtime/assets/phase7/**'
+      - 'site-core/runtime/adapters/yc-digital-fabrication.js'
+      - 'site-core/runtime/adapters/yc-education.js'
+      - 'site-core/tests/phase7-*.cjs'
+      - '.github/workflows/site-core-phase7-education.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ChanggyuPark/yc-digital-fabrication
+          ref: 085685974a0c281177ac391ccb44b4530165cdaf
+          path: legacy/yc-digital-fabrication
+      - uses: actions/checkout@v4
+        with:
+          repository: ChanggyuPark/yc-education
+          ref: a08ab4a88d2456a3caafcc9107114c50a55a2db6
+          path: legacy/yc-education
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test site-core/tests/phase7-education-unit.cjs
+      - run: npm install --no-save playwright pngjs
+      - run: npx playwright install --with-deps chromium
+      - run: node site-core/tests/phase7-education-regression.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase7-institution-education-regression-results
+          path: phase7-results
+          if-no-files-found: ignore
