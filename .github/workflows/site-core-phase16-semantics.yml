@@ -1,0 +1,25 @@
+name: Site Core Phase 16 SEO semantics
+on:
+  workflow_dispatch:
+  push:
+    branches: [test/site-core-phase2]
+    paths:
+      - 'site-core/runtime/semantics.phase16.js'
+      - 'site-core/tests/phase16-semantics-*.cjs'
+      - '.github/workflows/site-core-phase16-semantics.yml'
+permissions:
+  contents: read
+jobs:
+  semantics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --check site-core/runtime/semantics.phase16.js
+      - run: node site-core/tests/phase16-semantics-unit.cjs
+      - run: npm install --no-save playwright pngjs
+      - run: npx playwright install --with-deps chromium
+      - run: node site-core/tests/phase16-semantics-browser.cjs
