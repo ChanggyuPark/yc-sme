@@ -23,7 +23,7 @@ const events=[
   make('upcoming','ENCY 예정 검증','ENCY','경남',changwon,'2027-01-22','2027-01-23','모집 예정'),
   {...make('cancelled','ENCY 취소 검증','ENCY','서울',seoul,'2027-01-25','2027-01-26'),status:'cancelled'}
 ];
-const fixture=r=>'<html><head><meta charset="utf-8"><title>Original</title><meta name="description" content="Native"></head><body><header id="siteHeader">Existing header</header><div id="displayCanvas"><div id="'+r.pageId+'" class="page-opened" style="color:rgb(2, 3, 4);display:block">Native page</div></div><footer id="siteFooter">Existing footer</footer></body></html>';
+const fixture=r=>'<html><head><meta charset="utf-8"><title>Original</title><meta name="description" content="Native"><style>html,body{margin:0;padding:0}</style></head><body><header id="siteHeader">Existing header</header><div id="displayCanvas"><div id="'+r.pageId+'" class="page-opened" style="color:rgb(2, 3, 4);display:block">Native page</div></div><footer id="siteFooter">Existing footer</footer></body></html>';
 async function setup(browser,r,viewport,candidate,query=first,failCalendar=false){
   const css=original(r,r.css,r.sourceCssBlob),js=original(r,r.js,r.sourceBlob);
   const context=await browser.newContext({viewport,deviceScaleFactor:1,reducedMotion:'reduce',timezoneId:'Asia/Seoul',serviceWorkers:'block'});
@@ -185,11 +185,21 @@ async function lifecycle(s,r,candidate){
       let old,next;const label=r.id+'-'+viewport.width;
       try{
         old=await setup(browser,r,viewport,false);next=await setup(browser,r,viewport,true);
-        await visuals(old,next,label);
-        const test=r.id==='yc-event'?yc:ency,expect={utm_source:'qa',utm_campaign:'calendar'};
-        assert.deepEqual(await test(old,expect),await test(next,expect));
-        await lifecycle(old,r,false);await lifecycle(next,r,true);
-        assert.deepEqual([...old.errors,...next.errors,...old.externalRequests,...next.externalRequests],[]);
+        // Independent checks: a screenshot mismatch must not prevent functional testing.
+        const failures=[];
+        for(const [name,verify]of [
+          ['visuals',()=>visuals(old,next,label)],
+          ['calendar, status and form links',async()=>{
+            const test=r.id==='yc-event'?yc:ency,expect={utm_source:'qa',utm_campaign:'calendar'};
+            assert.deepEqual(await test(old,expect),await test(next,expect));
+          }],
+          ['lifecycle and UTM re-entry',async()=>{await lifecycle(old,r,false);await lifecycle(next,r,true);}],
+          ['runtime errors and submissions',async()=>assert.deepEqual([...old.errors,...next.errors,...old.externalRequests,...next.externalRequests],[])]
+        ]){
+          try{await verify();console.log('PASS '+label+' '+name);}
+          catch(e){console.error('FAIL '+label+' '+name+': '+(e.stack||e.message));failures.push(name+': '+e.message);}
+        }
+        if(failures.length)throw new Error(failures.join(' | '));
         console.log('PASS '+label);results.push({label,status:'pass'});
       }catch(e){
         console.error('FAIL '+label+': '+(e.stack||e.message));results.push({label,status:'fail',error:e.message});
