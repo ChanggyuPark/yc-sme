@@ -109,7 +109,11 @@ async function yc(s,expected){
   const results=s.root.locator('#results'),row=id=>results.locator('.listrow[data-detail="'+id+'"]');
   assert.equal(await results.locator('.listrow').count(),5);
   for(const [id,address]of [['seoul',seoul],['changwon',changwon]]){
-    assert.ok((await row(id).innerText()).includes(address));
+    // Original responsive CSS hides this column below 1000px. Preserve that
+    // layout while proving the venue is retained in the DOM and detail modal.
+    const region=row(id).locator('.region');
+    assert.ok((await region.textContent()).includes(address));
+    assert.equal(await region.isVisible(),s.page.viewportSize().width>1000);
     tagged(await row(id).locator('a[href*="qa-"]').getAttribute('href'),expected);
   }
   for(const [id,status]of [['closed','모집 마감'],['upcoming','모집 예정']]){
@@ -120,10 +124,13 @@ async function yc(s,expected){
   await s.root.locator('#f-solution').selectOption('ency');assert.equal(await results.locator('.listrow').count(),4);
   await s.root.locator('#f-region').selectOption('gyeongnam');assert.equal(await results.locator('.listrow').count(),2);
   await s.root.locator('#reset').click();
-  await row('changwon').getByRole('button',{name:'상세정보'}).click();
-  const modal=s.root.locator('#modal');assert.ok((await modal.innerText()).includes(changwon));
-  tagged(await modal.locator('a[href*="qa-changwon"]').getAttribute('href'),expected);
-  await modal.locator('[data-close]').click();assert.equal(await modal.evaluate(e=>e.open),false);
+  for(const [id,address]of [['seoul',seoul],['changwon',changwon]]){
+    await row(id).getByRole('button',{name:'상세정보'}).click();
+    const modal=s.root.locator('#modal');assert.ok((await modal.innerText()).includes(address));
+    assert.equal(await modal.isVisible(),true);
+    tagged(await modal.locator('a[href*="qa-'+id+'"]').getAttribute('href'),expected);
+    await modal.locator('[data-close]').click();assert.equal(await modal.evaluate(e=>e.open),false);
+  }
   await s.root.locator('#calMode').click();
   // The full calendar lists both same-day sessions; mini-calendar preview intentionally retains legacy behavior.
   const matching=await results.locator('.cell').evaluateAll(es=>es.some(e=>e.querySelector('[data-detail="seoul"]')&&e.querySelector('[data-detail="changwon"]')));
