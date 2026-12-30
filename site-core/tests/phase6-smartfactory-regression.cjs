@@ -150,7 +150,11 @@ async function interact(state,r,candidate){
  await page.evaluate(()=>window.__qaStatus=200);
  await button.click();
  await root.locator('.form-complete').waitFor({state:'visible'});
- assert.equal(await root.locator('#submit-success-modal').evaluate(e=>e.classList.contains('open')),true);
+ // The pinned originals have no #submit-success-modal markup: success is inline.
+ assert.equal(await form.locator('.form-complete h3').textContent(),'신청이 완료되었습니다.');
+ assert.equal(await form.locator('.form-complete p').textContent(),'접수해주신 내용을 확인한 뒤담당자가 유선으로 자세히 안내드리겠습니다.');
+ assert.equal(await button.count(),0,'successful submission removes the submit button');
+ assert.equal(await root.locator('#submit-success-modal').count(),0,'preserve the original inline-only completion behavior');
  const {posts,leads}=await page.evaluate(()=>({posts:window.__qaPosts,leads:window.__qaLeads}));
  assert.equal(posts.length,2);assert.deepEqual(posts[0],posts[1]);
  const payload=posts[0].payload;
