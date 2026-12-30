@@ -42,7 +42,7 @@
       },
       root(route,page,shadow){
         live();if(win.document.getElementById(route.rootId))throw new Error('Unmanaged root already exists: '+route.rootId);
-        const node=win.document.createElement(route.rootTag==='section'?'section':'div');node.id=route.rootId;node.dataset.ycCoreRoute=route.id;
+        const node=win.document.createElement(route.rootTag==='section'?'section':route.rootTag==='main'?'main':'div');node.id=route.rootId;node.dataset.ycCoreRoute=route.id;
         this.node(node);if(route.rootPlacement==='inside')page.append(node);else if(route.rootPlacement==='after')page.after(node);else page.before(node);return {host:node,content:shadow?node.attachShadow({mode:'open'}):node};
       },
       dispose(){if(disposed)return;disposed=true;for(const fn of cleaners.splice(0).reverse()){try{fn();}catch{}}}

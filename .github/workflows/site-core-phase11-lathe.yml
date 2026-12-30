@@ -1,0 +1,30 @@
+name: Site Core Phase 11 ENCY lathe ebook regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [test/site-core-phase2]
+    paths:
+      - 'site-core/runtime/manifest.phase11.json'
+      - 'site-core/runtime/core.js'
+      - 'site-core/runtime/adapters/ency_lathe_ebook.js'
+      - 'site-core/tests/phase11-lathe-regression.cjs'
+      - '.github/workflows/site-core-phase11-lathe.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ChanggyuPark/ency_lathe_ebook
+          ref: fb37088c8fe82fec835b774e3366648a218db135
+          path: legacy/ency_lathe_ebook
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save playwright pngjs
+      - run: npx playwright install --with-deps chromium
+      - run: node site-core/tests/phase11-lathe-regression.cjs
